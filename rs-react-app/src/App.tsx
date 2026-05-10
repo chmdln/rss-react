@@ -3,20 +3,21 @@ import './App.css';
 import Search from './components/search/Search';
 import { searchMovies } from './services/api';
 import MovieList from './components/results/MovieList';
+import Loader from './components/loader/Loader';
 
 type State = {
   searchTerm: string; 
   data: any[]; // change to type! 
-  // loading: boolean; 
+  loading: boolean; 
   error: string | null; 
 }
 
-export default class App extends Component<object, State> {
+export default class App extends Component<State> {
 
   state: State = {
     searchTerm: '',
     data: [],
-    // loading: false,
+    loading: false,
     error: null,
   }
 
@@ -30,23 +31,24 @@ export default class App extends Component<object, State> {
 
   fetchData = async (searchTerm: string) => {
     try {
-      // this.setState({
-      //   loading: true,
-      //   error: null,
-      // });
+      this.setState({
+        loading: true,
+        error: null,
+      });
 
       const data = await searchMovies(searchTerm);
-
       this.setState({
         data: data.movies || [],
       });
+
     } catch (error) {
       this.setState({
         error: 'Failed to fetch data',
       });
+
     } finally {
       this.setState({
-        // loading: false,
+        loading: false,
         searchTerm: '',
       });
     }
@@ -72,7 +74,10 @@ export default class App extends Component<object, State> {
           onInputChange={this.handleInputChange}
           onClickSearch={this.handleSearch}
         />
-        <MovieList data={this.state.data}/>
+        { this.state.loading 
+          ? <Loader /> 
+          : <MovieList data={this.state.data} /> 
+        }
       </>
     );
   }
