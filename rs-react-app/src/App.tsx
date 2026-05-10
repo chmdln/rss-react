@@ -5,6 +5,9 @@ import { searchMovies } from './services/api';
 import MovieList from './components/results/MovieList';
 import Loader from './components/loader/Loader';
 import ErrorMessage from './components/error/ErrorMessage';
+import ErrorButton from './components/error/ErrorButton';
+import ErrorBoundary from './components/error/ErrorBoundary';
+import CrashTest from './components/error/CrashTest';
 
 type Movie = {
   uid: string; 
@@ -20,6 +23,7 @@ type State = {
   data: Movie[]; 
   loading: boolean; 
   error: string | null; 
+  testError: boolean; 
 }
 
 export default class App extends Component<State> {
@@ -29,6 +33,7 @@ export default class App extends Component<State> {
     data: [],
     loading: false,
     error: null,
+    testError: false,
   }
 
   async componentDidMount() {
@@ -73,7 +78,14 @@ export default class App extends Component<State> {
   handleSearch = async () => {
     const trimmed = this.state.searchTerm.trim();
     localStorage.setItem('searchTerm', trimmed);
+    this.setState({ testError: false });
     await this.fetchData(trimmed);
+  }
+
+  handleError = () => {
+    this.setState({
+      testError: true,
+    })
   }
 
   render() {
@@ -84,15 +96,20 @@ export default class App extends Component<State> {
           onInputChange={this.handleInputChange}
           onClickSearch={this.handleSearch}
         />
-        { this.state.loading 
-          ? <Loader /> 
-          : this.state.error 
-          ? <ErrorMessage message={this.state.error} />
-          : <MovieList data={this.state.data} /> 
-        }
+        <ErrorBoundary key={this.state.testError ? 'error' : 'ok'}>
+          {this.state.loading ? (
+            <Loader />
+          ) : this.state.error ? (
+            <ErrorMessage message={this.state.error} />
+          ) : (
+            <>
+              <CrashTest shouldCrash={this.state.testError} />
+              <MovieList data={this.state.data} />
+            </>
+          )}
+        </ErrorBoundary>
+        <ErrorButton onClickError={this.handleError} />
       </>
     );
   }
 }
-
-
