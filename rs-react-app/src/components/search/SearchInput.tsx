@@ -1,9 +1,6 @@
 import { Component } from 'react';
 import './SearchInput.css';
 
-// type State = {
-//   searchTerm: string;
-// };
 type Props = {
     searchTerm: string;
     onInputChange: (value: string) => void; 

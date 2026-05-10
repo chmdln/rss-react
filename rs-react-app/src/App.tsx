@@ -26,7 +26,9 @@ type State = {
   testError: boolean; 
 }
 
-export default class App extends Component<State> {
+type Props = {}
+
+export default class App extends Component<Props, State> {
 
   state: State = {
     searchTerm: '',
