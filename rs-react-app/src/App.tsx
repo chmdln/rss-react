@@ -4,10 +4,20 @@ import Search from './components/search/Search';
 import { searchMovies } from './services/api';
 import MovieList from './components/results/MovieList';
 import Loader from './components/loader/Loader';
+import ErrorMessage from './components/error/ErrorMessage';
+
+type Movie = {
+  uid: string; 
+  title: string;
+  mainDirector: {
+    name: string;
+  };
+  usReleaseDate: number;
+}
 
 type State = {
   searchTerm: string; 
-  data: any[]; // change to type! 
+  data: Movie[]; 
   loading: boolean; 
   error: string | null; 
 }
@@ -43,7 +53,7 @@ export default class App extends Component<State> {
 
     } catch (error) {
       this.setState({
-        error: 'Failed to fetch data',
+        error: 'Failed to fetch data. Please, try again.',
       });
 
     } finally {
@@ -76,6 +86,8 @@ export default class App extends Component<State> {
         />
         { this.state.loading 
           ? <Loader /> 
+          : this.state.error 
+          ? <ErrorMessage message={this.state.error} />
           : <MovieList data={this.state.data} /> 
         }
       </>
