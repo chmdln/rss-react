@@ -1,12 +1,20 @@
 import { Component } from 'react';
 import './SearchButton.css';
 
-export default class SearchButton extends Component {
-    render() {
-        return (
-            <>
-                <button className="search-button">Search</button>
-            </>
-        );
-    }
+type Props = {
+  onClickSearch: () => void;
+};
+
+export default class SearchButton extends Component<Props> {
+  render() {
+    return (
+      <>
+        <button 
+          onClick={this.props.onClickSearch} className="search-button"
+        >
+          Search
+        </button>
+      </>
+    );
+  }
 }

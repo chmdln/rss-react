@@ -1,46 +1,25 @@
 import { Component } from 'react';
-import { type ChangeEvent } from 'react';
 import './SearchInput.css';
 
-type State = {
+// type State = {
+//   searchTerm: string;
+// };
+type Props = {
     searchTerm: string;
+    onInputChange: (value: string) => void; 
 }
 
-export default class SearchInput extends Component<object, State> {
-  state: State = {
-    searchTerm: '',
-  };
-
-  componentDidMount(): void {
-    this.checkLocalStorage();
-  }
-
-  checkLocalStorage(): void {
-    const savedTerm = localStorage.getItem('searchTerm');
-    if (savedTerm) {
-      this.setState({
-        searchTerm: savedTerm,
-      });
-    }
-  }
-
-  handleInputChange = (event: ChangeEvent<HTMLInputElement>): void => {
-    this.setState({
-      searchTerm: event.target.value,
-    });
-  };
+export default class SearchInput extends Component<Props> {
 
   render() {
     return (
-      <div>
         <input
-          value={this.state.searchTerm}
+          value={this.props.searchTerm}
           type="text"
           placeholder="Search for the movie ..."
           className="search-input"
-          onChange={this.handleInputChange}
+          onChange={(e) => this.props.onInputChange(e.target.value)}
         />
-      </div>
     );
   }
 }
