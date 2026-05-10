@@ -1,13 +1,16 @@
 const BASE_URL = 'https://stapi.co/api/v1/rest/movie/search?pageNumber=0';
 
-// interface for return data 
-// const interface Movie {
-//     title: string;
-//     year: number;
+type Movie = {
+  uid: string; 
+  title: string;
+  mainDirector: {
+    name: string;
+  };
+  usReleaseDate: number;
+}
 
-// }
 
-export async function searchMovies(searchTerm: string) {
+export async function searchMovies(searchTerm: string): Promise<{ movies: Movie[] }> {
     const response = await fetch(BASE_URL, {
         method: 'POST',
         headers: {
@@ -22,6 +25,6 @@ export async function searchMovies(searchTerm: string) {
     if (!response.ok) {
         throw new Error('Failed to fetch data');
     }
-    
+
     return await response.json();
 }
