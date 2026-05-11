@@ -2,6 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from './App';
 import { searchMovies } from './services/api';
+import { mockMovies } from './__tests__/mocks';
 
 vi.mock('./services/api', () => ({
   searchMovies: vi.fn(),
@@ -9,14 +10,6 @@ vi.mock('./services/api', () => ({
 
 const mockSearchMovies = searchMovies as ReturnType<typeof vi.fn>;
 
-const mockMovies = [
-  {
-    uid: '14',
-    title: 'Star Trek: Section 31',
-    mainDirector: { name: 'Olatunde Osunsanmi' },
-    usReleaseDate: '2024-12-31',
-  },
-];
 
 describe('App', () => {
   beforeEach(() => {

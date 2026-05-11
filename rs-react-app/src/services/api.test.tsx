@@ -1,19 +1,6 @@
 import { searchMovies } from './api';
+import { mockMovies } from '../__tests__/mocks';
 
-const mockMovies = [
-  {
-    uid: '14',
-    title: 'Star Trek: Section 31',
-    mainDirector: { name: 'Olatunde Osunsanmi' },
-    usReleaseDate: '2024-12-31',
-  },
-  {
-    uid: '5', 
-    title: 'Star Trek V: The Final Frontier',
-    mainDirector: { name: 'William Shatner, OC' },
-    usReleaseDate: '1989-06-09',
-  }
-];
 
 describe('searchMovies', () => {
   beforeEach(() => {
