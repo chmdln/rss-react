@@ -7,7 +7,7 @@ type Props = {
     mainDirector: {
       name: string;
     }
-    usReleaseDate: number
+    usReleaseDate: string
 }
 
 export default class MovieCard extends Component<Props> {
