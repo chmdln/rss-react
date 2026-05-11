@@ -6,7 +6,7 @@ type Movie = {
   mainDirector: {
     name: string;
   };
-  usReleaseDate: number;
+  usReleaseDate: string;
 }
 
 
