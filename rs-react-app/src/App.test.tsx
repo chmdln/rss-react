@@ -108,4 +108,53 @@ describe('App', () => {
       expect(localStorage.getItem('searchTerm')).toBe('NewTerm');
     });
   });
+
+  describe('Results and loader rendering', () => {
+    it('renders the correct number of movie cards after fetch', async () => {
+      mockSearchMovies.mockResolvedValue({ movies: mockMovies });
+      render(<App />);
+      await waitFor(() =>
+        expect(screen.getAllByRole('heading')).toHaveLength(mockMovies.length)
+      );
+    });
+
+    it('displays "no results" message when API returns empty array', async () => {
+      mockSearchMovies.mockResolvedValue({ movies: [] });
+      render(<App />);
+      await screen.findByText('No results found.');
+    });
+
+    it('shows loader while data is being fetched', async () => {
+      mockSearchMovies.mockReturnValue(new Promise(() => {}));
+      render(<App />);
+      expect(screen.getByText('Loading data')).toBeInTheDocument();
+    });
+  });
+
+  describe('Error Handling', () => {
+  it('displays error message when API call fails', async () => {
+    mockSearchMovies.mockRejectedValue(new Error('Network error'));
+    render(<App />);
+    await screen.findByText('Failed to fetch data. Please, try again.');
+  });
+
+  it('displays error message on 4xx API response', async () => {
+    mockSearchMovies.mockRejectedValue(new Error('404'));
+    render(<App />);
+    await screen.findByText('Failed to fetch data. Please, try again.');
+  });
+
+  it('displays error message on 5xx API response', async () => {
+    mockSearchMovies.mockRejectedValue(new Error('500'));
+    render(<App />);
+    await screen.findByText('Failed to fetch data. Please, try again.');
+  });
+
+  it('does not show movie cards when an error occurs', async () => {
+    mockSearchMovies.mockRejectedValue(new Error('Network error'));
+    render(<App />);
+    await screen.findByText('Failed to fetch data. Please, try again.');
+    expect(screen.queryByRole('heading')).not.toBeInTheDocument();
+  });
+});
 });
