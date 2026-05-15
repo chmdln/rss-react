@@ -1,11 +1,12 @@
 :root {
     font-family: Arial, sans-serif;
+    --dark-grey: #636565; 
 }
 
 #root {
   width: 100vw;
   display: flex; 
+  flex-direction: column;
   justify-content: center;
   align-items: center;
-  flex-direction: column;
 }
