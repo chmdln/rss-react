@@ -1,8 +1,8 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import App from './App';
-import { searchMovies } from './services/api';
-import { mockMovies } from './__tests__/mocks';
+import App from './MainPage';
+import { searchMovies } from '../services/api';
+import { mockMovies } from '../__tests__/mocks';
 
 vi.mock('./services/api', () => ({
   searchMovies: vi.fn(),
