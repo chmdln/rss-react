@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import ErrorBoundary from './components/error/ErrorBoundary';
 import MainPage from './pages/MainPage';
@@ -6,10 +7,12 @@ import NotFoundPage from './pages/NotFoundPage';
 // import './App.css';
 
 export default function App() {
+  const [testError, setTestError] = useState(false);
+
   return (
-    <ErrorBoundary>
+    <ErrorBoundary key={testError ? 'error' : 'ok'}>
       <Routes>
-        <Route path="/" element={<MainPage />}>
+        <Route path="/" element={<MainPage testError={testError} setTestError={setTestError} />}>
           {/* Feature 2: detail outlet */}
           {/* <Route path="details/:id" element={<DetailPage />} /> */}
         </Route>
