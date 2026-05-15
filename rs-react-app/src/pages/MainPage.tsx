@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';  
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams, Link } from 'react-router-dom';
 import Search from '../components/search/Search';
 import MovieList from '../components/results/MovieList';
 import Loader from '../components/loader/Loader';
@@ -9,6 +9,7 @@ import CrashTest from '../components/error/CrashTest';
 import { searchMovies } from '../services/api';
 import useLocalStorage from '../hooks/useLocalStorage';
 import Pagination from '../components/pagination/Pagination';
+import Header from '../components/header/Header'; 
 import './MainPage.css';
 
 
@@ -99,28 +100,31 @@ export default function MainPage({ testError, setTestError }: Props) {
 
   return (
     <>
-      <Search 
-        searchTerm={searchTerm}
-        onInputChange={handleInputChange}
-        onClickSearch={handleSearch}
-      />
-        {loading ? (
-          <Loader />
-        ) : error ? (
-          <ErrorMessage message={error} />
-        ) : (
-          <>
-            <CrashTest shouldCrash={testError} />
-            {data.length === 0 ? (
-                <div className="no-results-container">
-                  <div className='no-results-message'>No results found.</div>
-                </div>
-              ) : (
-              <MovieList data={currentMovies} />
-              )
-            }
-          </>
-        )}
+      <Header>
+        <Search 
+          searchTerm={searchTerm}
+          onInputChange={handleInputChange}
+          onClickSearch={handleSearch}
+        />
+      </Header>
+      
+      {loading ? (
+        <Loader />
+      ) : error ? (
+        <ErrorMessage message={error} />
+      ) : (
+        <>
+          <CrashTest shouldCrash={testError} />
+          {data.length === 0 ? (
+              <div className="no-results-container">
+                <div className='no-results-message'>No results found.</div>
+              </div>
+            ) : (
+            <MovieList data={currentMovies} />
+            )
+          }
+        </>
+      )}
       <Pagination 
         totalPages={totalPages} 
         currentPage={currentPage} 
