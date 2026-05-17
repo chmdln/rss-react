@@ -8,17 +8,14 @@ type Props = {
   onClickSearch: () => void;
 };
 
-export default function Search({ 
-  searchTerm, 
-  onInputChange, 
-  onClickSearch 
+export default function Search({
+  searchTerm,
+  onInputChange,
+  onClickSearch,
 }: Props) {
   return (
     <div id="search">
-      <SearchInput
-        searchTerm={searchTerm}
-        onInputChange={onInputChange}
-      />
+      <SearchInput searchTerm={searchTerm} onInputChange={onInputChange} />
       <SearchButton onClickSearch={onClickSearch} />
     </div>
   );

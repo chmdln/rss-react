@@ -10,12 +10,12 @@ type Props = {
   handleOpenDetail: () => void;
 };
 
-export default function MovieCard({ 
-  uid, 
+export default function MovieCard({
+  uid,
   handleOpenDetail,
-  title, 
+  title,
   mainDirector,
-  usReleaseDate
+  usReleaseDate,
 }: Props) {
   return (
     <div

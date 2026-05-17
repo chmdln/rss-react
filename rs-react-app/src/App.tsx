@@ -5,7 +5,6 @@ import MainPage from './pages/MainPage';
 import DetailsPage from './pages/DetailsPage';
 import AboutPage from './pages/AboutPage';
 import NotFoundPage from './pages/NotFoundPage';
-// import './App.css';
 
 export default function App() {
   const [testError, setTestError] = useState(false);
