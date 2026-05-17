@@ -7,3 +7,7 @@
   max-width: 540px;
   cursor: pointer;
 }
+
+.last-item {
+  align-self: flex-start !important;
+}

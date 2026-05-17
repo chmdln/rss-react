@@ -18,12 +18,13 @@ type Props = {
 export default function MovieList({ data, handleOpenDetail }: Props) {
   return (
     <div id="movie-list">
-      {data.map((movie) => {
+      {data.map((movie, index) => {
         return (
           <MovieCard
             key={movie.uid}
             {...movie}
             handleOpenDetail={() => handleOpenDetail(movie.uid)}
+            last={index === data.length-1}
           />
         );
       })}

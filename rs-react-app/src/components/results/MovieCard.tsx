@@ -8,6 +8,7 @@ type Props = {
   };
   usReleaseDate: string;
   handleOpenDetail: () => void;
+  last: boolean; 
 };
 
 export default function MovieCard({
@@ -16,12 +17,13 @@ export default function MovieCard({
   title,
   mainDirector,
   usReleaseDate,
+  last
 }: Props) {
   return (
     <div
       id="movie-card"
       key={uid}
-      className="movie-card"
+      className={`${last ? 'last-item' : ''}`}
       onClick={handleOpenDetail}
     >
       <h2>Title: {title}</h2>
