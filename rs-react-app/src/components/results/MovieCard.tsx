@@ -1,4 +1,3 @@
-import { Component } from 'react';
 import './MovieCard.css';
 
 type Props = {
@@ -11,19 +10,23 @@ type Props = {
   handleOpenDetail: () => void;
 };
 
-export default class MovieCard extends Component<Props> {
-  render() {
-    return (
-      <div
-        id="movie-card"
-        key={this.props.uid}
-        className="movie-card"
-        onClick={this.props.handleOpenDetail}
-      >
-        <h2>Title: {this.props.title}</h2>
-        <p>Director: {this.props.mainDirector?.name || 'Unknown director'}</p>
-        <p>Release date: {this.props.usReleaseDate}</p>
-      </div>
-    );
-  }
+export default function MovieCard({ 
+  uid, 
+  handleOpenDetail,
+  title, 
+  mainDirector,
+  usReleaseDate
+}: Props) {
+  return (
+    <div
+      id="movie-card"
+      key={uid}
+      className="movie-card"
+      onClick={handleOpenDetail}
+    >
+      <h2>Title: {title}</h2>
+      <p>Director: {mainDirector?.name || 'Unknown director'}</p>
+      <p>Release date: {usReleaseDate}</p>
+    </div>
+  );
 }

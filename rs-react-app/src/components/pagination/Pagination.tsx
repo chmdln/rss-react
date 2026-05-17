@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
-import './Pagination.css';
 import chevronLeft from '../../assets/chevron-left.svg';
 import chevronRight from '../../assets/chevron-right.svg';
+import './Pagination.css';
 
 type Props = {
   totalPages: number;
