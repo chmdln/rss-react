@@ -28,7 +28,6 @@ type Props = {
 
 export default function MainPage({ testError, setTestError }: Props) {
   const [searchTerm, setSearchTerm] = useLocalStorage<string>('searchTerm', '');
-  // const [searchTerm, setSearchTerm] = useState<string>(storedTerm);
   const [data, setData] = useState<Movie[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -74,7 +73,6 @@ export default function MainPage({ testError, setTestError }: Props) {
 
   async function handleSearch() {
     const trimmed = searchTerm.trim();
-    // setStoredTerm(trimmed);
     setSearchTerm(trimmed);
     setTestError(false);
     setSearchParams({ page: '1' }); 
