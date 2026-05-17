@@ -78,6 +78,13 @@ export default function MainPage({ testError, setTestError }: Props) {
     setStoredTerm(trimmed);
     setSearchTerm(trimmed);
     setTestError(false);
+    setSearchParams(
+      (prev) => {
+        const params = new URLSearchParams(prev);
+        params.delete('details');
+        return params;
+      }
+    );
     await fetchData(searchTerm);
   }
 
@@ -91,7 +98,8 @@ export default function MainPage({ testError, setTestError }: Props) {
   }
 
   function handleNextButton() {
-    const nextPage = currentPage < totalPages ? currentPage + 1 : totalPages;
+    if (currentPage >= totalPages) return;
+    const nextPage = currentPage + 1; 
     setSearchParams({ page: String(nextPage) });
   }
 
@@ -99,7 +107,7 @@ export default function MainPage({ testError, setTestError }: Props) {
     navigate(`/?page=${currentPage}&details=${movieId}`);
   }
 
-  function handleCloseDetail(currentPage) {
+  function handleCloseDetail(currentPage: string) {
     navigate(`/?page=${currentPage}`);
   }
 
