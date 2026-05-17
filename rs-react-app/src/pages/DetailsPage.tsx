@@ -58,7 +58,9 @@ export default function DetailsPage() {
   }, [movieId]);
 
   if (loading) {
-    return <p className="loader">Loading movie details</p>;
+    return (
+      <p className="details-loader">Loading movie details</p>
+    )
   }
 
   if (error) return <p>{error}</p>;
