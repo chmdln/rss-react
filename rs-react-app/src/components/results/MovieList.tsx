@@ -1,4 +1,3 @@
-import { Component } from 'react';
 import MovieCard from './MovieCard';
 import './MovieList.css';
 
@@ -16,20 +15,18 @@ type Props = {
   handleOpenDetail: (id: string) => void;
 };
 
-export default class MovieList extends Component<Props> {
-  render() {
-    return (
-      <div id="movie-list">
-        {this.props.data.map((movie) => {
-          return (
-            <MovieCard
-              key={movie.uid}
-              {...movie}
-              handleOpenDetail={() => this.props.handleOpenDetail(movie.uid)}
-            />
-          );
-        })}
-      </div>
-    );
-  }
+export default function MovieList({ data, handleOpenDetail }: Props) {
+  return (
+    <div id="movie-list">
+      {data.map((movie) => {
+        return (
+          <MovieCard
+            key={movie.uid}
+            {...movie}
+            handleOpenDetail={() => handleOpenDetail(movie.uid)}
+          />
+        );
+      })}
+    </div>
+  );
 }
