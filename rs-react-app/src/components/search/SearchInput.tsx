@@ -1,4 +1,3 @@
-import { Component } from 'react';
 import './SearchInput.css';
 
 type Props = {
@@ -6,16 +5,14 @@ type Props = {
   onInputChange: (value: string) => void;
 };
 
-export default class SearchInput extends Component<Props> {
-  render() {
-    return (
-      <input
-        value={this.props.searchTerm}
-        type="text"
-        placeholder="Search for the movie ..."
-        className="search-input"
-        onChange={(e) => this.props.onInputChange(e.target.value)}
-      />
-    );
-  }
+export default function SearchInput({ searchTerm, onInputChange }: Props) {
+  return (
+    <input
+      value={searchTerm}
+      type="text"
+      placeholder="Search for the movie ..."
+      className="search-input"
+      onChange={(e) => onInputChange(e.target.value)}
+    />
+  );
 }
