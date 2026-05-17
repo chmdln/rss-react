@@ -2,9 +2,7 @@ import { render, screen } from '@testing-library/react';
 import MovieList from './MovieList';
 import { mockMovieList } from '../../__tests__/mocks';
 
-
 describe('MovieList', () => {
-
   describe('Rendering', () => {
     it('renders the correct number of movie cards when data is provided', () => {
       render(<MovieList data={mockMovieList} />);
@@ -21,8 +19,12 @@ describe('MovieList', () => {
     it('correctly displays each movie title', () => {
       render(<MovieList data={mockMovieList} />);
       expect(screen.getByText('Title: Star Trek')).toBeInTheDocument();
-      expect(screen.getByText('Title: Star Trek: First Contact')).toBeInTheDocument();
-      expect(screen.getByText('Title: Star Trek Generations')).toBeInTheDocument();
+      expect(
+        screen.getByText('Title: Star Trek: First Contact')
+      ).toBeInTheDocument();
+      expect(
+        screen.getByText('Title: Star Trek Generations')
+      ).toBeInTheDocument();
     });
 
     it('correctly displays each movie director', () => {
@@ -49,7 +51,9 @@ describe('MovieList', () => {
         },
       ];
       render(<MovieList data={moviesWithMissingDirector} />);
-      expect(screen.getByText('Director: Unknown director')).toBeInTheDocument();
+      expect(
+        screen.getByText('Director: Unknown director')
+      ).toBeInTheDocument();
     });
   });
 });

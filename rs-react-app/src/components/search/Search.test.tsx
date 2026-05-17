@@ -28,7 +28,9 @@ describe('Search', () => {
 
     it('renders search button', () => {
       renderSearch();
-      expect(screen.getByRole('button', { name: /search/i })).toBeInTheDocument();
+      expect(
+        screen.getByRole('button', { name: /search/i })
+      ).toBeInTheDocument();
     });
 
     it('displays the searchTerm prop value in the input', () => {
@@ -42,14 +44,15 @@ describe('Search', () => {
     });
   });
 
-
   describe('User Interactions tests 1', () => {
     it('calls onInputChange when user types', async () => {
       const user = userEvent.setup();
       renderSearch();
       await user.type(screen.getByRole('textbox'), 'Matrix');
       expect(mockOnInputChange).toHaveBeenCalled();
-      expect(mockOnInputChange).toHaveBeenLastCalledWith('Matrix'[('Matrix'.length - 1)]);
+      expect(mockOnInputChange).toHaveBeenLastCalledWith(
+        'Matrix'['Matrix'.length - 1]
+      );
     });
 
     it('calls onClickSearch when search button is clicked', async () => {

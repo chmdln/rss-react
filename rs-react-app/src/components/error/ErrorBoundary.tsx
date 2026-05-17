@@ -4,7 +4,7 @@ import type { ErrorInfo } from 'react';
 import './ErrorBoundary.css';
 
 type Props = {
-  children: ReactNode; 
+  children: ReactNode;
 };
 
 type State = {

@@ -1,30 +1,34 @@
-import { Component } from "react";
-import "./MovieCard.css";
+import './MovieCard.css';
 
 type Props = {
-    uid: string;
-    title: string;
-    mainDirector: {
-      name: string;
-    }
-    usReleaseDate: string
-}
+  uid: string;
+  title: string;
+  mainDirector: {
+    name: string;
+  };
+  usReleaseDate: string;
+  handleOpenDetail: () => void;
+  last: boolean; 
+};
 
-export default class MovieCard extends Component<Props> {
-
-    render() {
-        return (
-            <div
-              id="movie-card"
-              key={this.props.uid}
-              className="movie-card"
-            >
-              <h2>Title: {this.props.title}</h2>
-              <p>
-                Director: {this.props.mainDirector?.name || 'Unknown director'}
-              </p>
-              <p>Release date: {this.props.usReleaseDate}</p>
-            </div>
-        )
-    }
+export default function MovieCard({
+  uid,
+  handleOpenDetail,
+  title,
+  mainDirector,
+  usReleaseDate,
+  last
+}: Props) {
+  return (
+    <div
+      id="movie-card"
+      key={uid}
+      className={`${last ? 'last-item' : ''}`}
+      onClick={handleOpenDetail}
+    >
+      <h2>Title: {title}</h2>
+      <p>Director: {mainDirector?.name || 'Unknown director'}</p>
+      <p>Release date: {usReleaseDate}</p>
+    </div>
+  );
 }

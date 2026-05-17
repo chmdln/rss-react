@@ -5,8 +5,6 @@ import ErrorBoundary from './ErrorBoundary';
 import CrashTest from './CrashTest';
 import ErrorButton from './ErrorButton';
 
-
-
 beforeEach(() => {
   vi.spyOn(console, 'error').mockImplementation(() => {});
 });
@@ -45,7 +43,9 @@ describe('ErrorBoundary', () => {
         </ErrorBoundary>
       );
 
-      expect(screen.queryByText('An application crashed.')).not.toBeInTheDocument();
+      expect(
+        screen.queryByText('An application crashed.')
+      ).not.toBeInTheDocument();
     });
 
     it('logs error to console when error is caught', () => {
@@ -66,7 +66,9 @@ describe('ErrorBoundary', () => {
 describe('ErrorButton', () => {
   it('renders the error button', () => {
     render(<ErrorButton onClickError={() => {}} />);
-    expect(screen.getByRole('button', { name: /test error/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: /test error/i })
+    ).toBeInTheDocument();
   });
 
   it('calls onClickError when button is clicked', async () => {
@@ -94,7 +96,9 @@ describe('ErrorBoundary + ErrorButton integration (via App behavior)', () => {
     };
 
     render(<TestApp />);
-    expect(screen.queryByText('An application crashed.')).not.toBeInTheDocument();
+    expect(
+      screen.queryByText('An application crashed.')
+    ).not.toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /test error/i }));
     expect(screen.getByText('An application crashed.')).toBeInTheDocument();
     expect(screen.getByText('Please, try again.')).toBeInTheDocument();

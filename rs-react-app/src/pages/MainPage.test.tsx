@@ -1,17 +1,17 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import App from './App';
-import { searchMovies } from './services/api';
-import { mockMovies } from './__tests__/mocks';
+import { MemoryRouter } from 'react-router-dom';
+import MainPage from './MainPage';
+import { searchMovies } from '../services/api';
+import { mockMovies } from '../__tests__/mocks';
 
-vi.mock('./services/api', () => ({
+vi.mock('../services/api', () => ({
   searchMovies: vi.fn(),
 }));
 
 const mockSearchMovies = searchMovies as ReturnType<typeof vi.fn>;
 
-
-describe('App', () => {
+describe('Main Page', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     localStorage.clear();
@@ -21,7 +21,13 @@ describe('App', () => {
   describe('User Interactions tests 2', () => {
     it('updates input value when user types', async () => {
       const user = userEvent.setup();
-      render(<App />);
+      const setTestError = vi.fn();
+      const testError = false;
+      render(
+        <MemoryRouter initialEntries={['/?page=1']}>
+          <MainPage testError={testError} setTestError={setTestError} />
+        </MemoryRouter>
+      )
       await waitFor(() => expect(mockSearchMovies).toHaveBeenCalledTimes(1));
       const input = screen.getByRole('textbox');
       await user.clear(input);
@@ -31,7 +37,14 @@ describe('App', () => {
 
     it('saves search term to localStorage when search button is clicked', async () => {
       const user = userEvent.setup();
-      render(<App />);
+      const setTestError = vi.fn();
+      const testError = false;
+      render(
+        <MemoryRouter initialEntries={['/?page=1']}>
+          <MainPage testError={testError} setTestError={setTestError} />
+          </MemoryRouter>
+      )
+
       await waitFor(() => expect(mockSearchMovies).toHaveBeenCalledTimes(1));
       const input = screen.getByRole('textbox');
       await user.clear(input);
@@ -42,7 +55,14 @@ describe('App', () => {
 
     it('trims whitespace from search input before saving to localStorage', async () => {
       const user = userEvent.setup();
-      render(<App />);
+      const setTestError = vi.fn();
+      const testError = false;
+      render(
+        <MemoryRouter initialEntries={['/?page=1']}>
+          <MainPage testError={testError} setTestError={setTestError} />
+          </MemoryRouter>
+      )
+
       await waitFor(() => expect(mockSearchMovies).toHaveBeenCalledTimes(1));
       const input = screen.getByRole('textbox');
       await user.clear(input);
@@ -53,7 +73,14 @@ describe('App', () => {
 
     it('calls searchMovies with trimmed search term when search button is clicked', async () => {
       const user = userEvent.setup();
-      render(<App />);
+      const setTestError = vi.fn();
+      const testError = false;
+      render(
+        <MemoryRouter initialEntries={['/?page=1']}>
+          <MainPage testError={testError} setTestError={setTestError} />
+        </MemoryRouter>
+      )
+
       await waitFor(() => expect(mockSearchMovies).toHaveBeenCalledTimes(1));
       const input = screen.getByRole('textbox');
       await user.clear(input);
@@ -68,31 +95,55 @@ describe('App', () => {
   describe('LocalStorage Integration', () => {
     it('retrieves saved search term from localStorage on mount', async () => {
       localStorage.setItem('searchTerm', 'Star trek');
-      render(<App />);
+      const setTestError = vi.fn();
+      const testError = false;
+      render(
+        <MemoryRouter initialEntries={['/?page=1']}>
+          <MainPage testError={testError} setTestError={setTestError} />
+        </MemoryRouter>
+      )
       await waitFor(() =>
         expect(screen.getByRole('textbox')).toHaveValue('Star trek')
       );
     });
 
+
     it('calls searchMovies with the saved localStorage term on mount', async () => {
       localStorage.setItem('searchTerm', 'The Wrath of Khan');
-      render(<App />);
+      const setTestError = vi.fn();
+      const testError = false;
+      render(
+        <MemoryRouter initialEntries={['/?page=1']}>
+          <MainPage testError={testError} setTestError={setTestError} />
+        </MemoryRouter>
+      )
       await waitFor(() =>
         expect(mockSearchMovies).toHaveBeenCalledWith('The Wrath of Khan')
       );
     });
 
     it('shows empty input on mount when localStorage has no saved term', async () => {
-      render(<App />);
-      await waitFor(() =>
-        expect(screen.getByRole('textbox')).toHaveValue('')
-      );
+      const setTestError = vi.fn();
+      const testError = false;
+      render(
+        <MemoryRouter initialEntries={['/?page=1']}>
+          <MainPage testError={testError} setTestError={setTestError} />
+        </MemoryRouter>
+      )
+      await waitFor(() => expect(screen.getByRole('textbox')).toHaveValue(''));
     });
 
     it('overwrites existing localStorage value when new search is performed', async () => {
       localStorage.setItem('searchTerm', 'OldTerm');
       const user = userEvent.setup();
-      render(<App />);
+      const setTestError = vi.fn();
+      const testError = false;
+      render(
+        <MemoryRouter initialEntries={['/?page=1']}>
+          <MainPage testError={testError} setTestError={setTestError} />
+        </MemoryRouter>
+      )
+
       await waitFor(() => expect(mockSearchMovies).toHaveBeenCalledTimes(1));
       const input = screen.getByRole('textbox');
       await user.clear(input);
@@ -105,7 +156,13 @@ describe('App', () => {
   describe('Results and loader rendering', () => {
     it('renders the correct number of movie cards after fetch', async () => {
       mockSearchMovies.mockResolvedValue({ movies: mockMovies });
-      render(<App />);
+      const setTestError = vi.fn();
+      const testError = false;
+      render(
+        <MemoryRouter initialEntries={['/?page=1']}>
+          <MainPage testError={testError} setTestError={setTestError} />
+        </MemoryRouter>
+      )
       await waitFor(() =>
         expect(screen.getAllByRole('heading')).toHaveLength(mockMovies.length)
       );
@@ -113,58 +170,113 @@ describe('App', () => {
 
     it('displays "no results" message when API returns empty array', async () => {
       mockSearchMovies.mockResolvedValue({ movies: [] });
-      render(<App />);
+      const setTestError = vi.fn();
+      const testError = false;
+      render(
+        <MemoryRouter initialEntries={['/?page=1']}>
+          <MainPage testError={testError} setTestError={setTestError} />
+        </MemoryRouter>
+      )
       await screen.findByText('No results found.');
     });
 
     it('shows loader while data is being fetched', async () => {
       mockSearchMovies.mockReturnValue(new Promise(() => {}));
-      render(<App />);
+      const setTestError = vi.fn();
+      const testError = false;
+      render(
+        <MemoryRouter initialEntries={['/?page=1']}>
+          <MainPage testError={testError} setTestError={setTestError} />
+        </MemoryRouter>
+      )
       expect(screen.getByText('Loading data')).toBeInTheDocument();
     });
   });
 
   describe('Error Handling', () => {
-  it('displays error message when API call fails', async () => {
-    mockSearchMovies.mockRejectedValue(new Error('Network error'));
-    render(<App />);
-    await screen.findByText('Failed to fetch data. Please, try again.');
-  });
+    it('displays error message when API call fails', async () => {
+      mockSearchMovies.mockRejectedValue(new Error('Network error'));
+      const setTestError = vi.fn();
+      const testError = false;
+      render(
+        <MemoryRouter initialEntries={['/?page=1']}>
+          <MainPage testError={testError} setTestError={setTestError} />
+        </MemoryRouter>
+      )
+      // await screen.findByText('Failed to fetch data. Please, try again.');
+      await screen.findByText('Network error');
+    });
 
-  it('displays error message on 4xx API response', async () => {
-    mockSearchMovies.mockRejectedValue(new Error('404'));
-    render(<App />);
-    await screen.findByText('Failed to fetch data. Please, try again.');
-  });
+    it('displays error message on 4xx API response', async () => {
+      mockSearchMovies.mockRejectedValue(new Error('404'));
+      const setTestError = vi.fn();
+      const testError = false;
+      render(
+        <MemoryRouter initialEntries={['/?page=1']}>
+          <MainPage testError={testError} setTestError={setTestError} />
+        </MemoryRouter>
+      )
+      await screen.findByText('404');
+    });
 
-  it('displays error message on 5xx API response', async () => {
-    mockSearchMovies.mockRejectedValue(new Error('500'));
-    render(<App />);
-    await screen.findByText('Failed to fetch data. Please, try again.');
-  });
+    it('displays error message on 5xx API response', async () => {
+      mockSearchMovies.mockRejectedValue(new Error('500'));
+      const setTestError = vi.fn();
+      const testError = false;
+      render(
+        <MemoryRouter initialEntries={['/?page=1']}>
+          <MainPage testError={testError} setTestError={setTestError} />
+        </MemoryRouter>
+      )
+      await screen.findByText('500');
+    });
 
-  it('does not show movie cards when an error occurs', async () => {
-    mockSearchMovies.mockRejectedValue(new Error('Network error'));
-    render(<App />);
-    await screen.findByText('Failed to fetch data. Please, try again.');
-    expect(screen.queryByRole('heading')).not.toBeInTheDocument();
+    it('does not show movie cards when an error occurs', async () => {
+      mockSearchMovies.mockRejectedValue(new Error('Network error'));
+      const setTestError = vi.fn();
+      const testError = false;
+      render(
+        <MemoryRouter initialEntries={['/?page=1']}>
+          <MainPage testError={testError} setTestError={setTestError} />
+        </MemoryRouter>
+      );
+      await screen.findByText('Network error');
+      expect(screen.queryByRole('heading')).not.toBeInTheDocument();
+    });
   });
-  }); 
 
   describe('Integration Tests', () => {
     it('makes initial API call on component mount', async () => {
-      render(<App />);
+      const setTestError = vi.fn();
+      const testError = false;
+      render(
+        <MemoryRouter initialEntries={['/?page=1']}>
+          <MainPage testError={testError} setTestError={setTestError} />
+        </MemoryRouter>
+      );
       await waitFor(() => expect(mockSearchMovies).toHaveBeenCalledTimes(1));
     });
 
     it('calls API with empty string when no localStorage term exists on mount', async () => {
-      render(<App />);
+      const setTestError = vi.fn();
+      const testError = false;
+      render(
+        <MemoryRouter initialEntries={['/?page=1']}>
+          <MainPage testError={testError} setTestError={setTestError} />
+        </MemoryRouter>
+      );
       await waitFor(() => expect(mockSearchMovies).toHaveBeenCalledWith(''));
     });
 
     it('handles search term from localStorage on initial load', async () => {
       localStorage.setItem('searchTerm', 'Wrath of Khan');
-      render(<App />);
+      const setTestError = vi.fn();
+      const testError = false;
+      render(
+        <MemoryRouter initialEntries={['/?page=1']}>
+          <MainPage testError={testError} setTestError={setTestError} />
+        </MemoryRouter>
+      );
       await waitFor(() =>
         expect(mockSearchMovies).toHaveBeenCalledWith('Wrath of Khan')
       );
@@ -173,9 +285,17 @@ describe('App', () => {
     it('shows loader during API call then hides it after response', async () => {
       let resolveSearch!: (value: unknown) => void;
       mockSearchMovies.mockReturnValue(
-        new Promise((resolve) => { resolveSearch = resolve; })
-      )
-      render(<App />);
+        new Promise((resolve) => {
+          resolveSearch = resolve;
+        })
+      );
+      const setTestError = vi.fn();
+      const testError = false;
+      render(
+        <MemoryRouter initialEntries={['/?page=1']}>
+          <MainPage testError={testError} setTestError={setTestError} />
+        </MemoryRouter>
+      );
       expect(screen.getByText('Loading data')).toBeInTheDocument();
       resolveSearch({ movies: mockMovies });
       await waitFor(() =>
@@ -187,7 +307,13 @@ describe('App', () => {
   describe('API Integration Tests', () => {
     it('calls API with correct parameters when search is performed', async () => {
       const user = userEvent.setup();
-      render(<App />);
+      const setTestError = vi.fn();
+      const testError = false;
+      render(
+        <MemoryRouter initialEntries={['/?page=1']}>
+          <MainPage testError={testError} setTestError={setTestError} />
+        </MemoryRouter>
+      );
       await waitFor(() => expect(mockSearchMovies).toHaveBeenCalledTimes(1));
       const input = screen.getByRole('textbox');
       await user.clear(input);
@@ -199,12 +325,24 @@ describe('App', () => {
     });
 
     it('renders movie cards on successful API response', async () => {
-      render(<App />);
+      const setTestError = vi.fn();
+      const testError = false;
+      render(
+        <MemoryRouter initialEntries={['/?page=1']}>
+          <MainPage testError={testError} setTestError={setTestError} />
+        </MemoryRouter>
+      );
       await screen.findByText('Title: Star Trek: Section 31');
     });
 
     it('renders correct number of cards on successful API response', async () => {
-      render(<App />);
+      const setTestError = vi.fn();
+      const testError = false;
+      render(
+        <MemoryRouter initialEntries={['/?page=1']}>
+          <MainPage testError={testError} setTestError={setTestError} />
+        </MemoryRouter>
+      );
       await waitFor(() =>
         expect(screen.getAllByRole('heading')).toHaveLength(mockMovies.length)
       );
@@ -212,33 +350,57 @@ describe('App', () => {
 
     it('displays error message on failed API response', async () => {
       mockSearchMovies.mockRejectedValue(new Error('Network error'));
-      render(<App />);
-      await screen.findByText('Failed to fetch data. Please, try again.');
+      const setTestError = vi.fn();
+      const testError = false;
+      render(
+        <MemoryRouter initialEntries={['/?page=1']}>
+          <MainPage testError={testError} setTestError={setTestError} />
+        </MemoryRouter>
+      );
+      await screen.findByText('Network error');
     });
 
     it('does not render movie cards on failed API response', async () => {
       mockSearchMovies.mockRejectedValue(new Error('Network error'));
-      render(<App />);
-      await screen.findByText('Failed to fetch data. Please, try again.');
+      const setTestError = vi.fn();
+      const testError = false;
+      render(
+        <MemoryRouter initialEntries={['/?page=1']}>
+          <MainPage testError={testError} setTestError={setTestError} />
+        </MemoryRouter>
+      );
+      await screen.findByText('Network error');
       expect(screen.queryByRole('heading')).not.toBeInTheDocument();
     });
 
     it('displays no results message when API returns empty array', async () => {
       mockSearchMovies.mockResolvedValue({ movies: [] });
-      render(<App />);
+      const setTestError = vi.fn();
+      const testError = false;
+      render(
+        <MemoryRouter initialEntries={['/?page=1']}>
+          <MainPage testError={testError} setTestError={setTestError} />
+        </MemoryRouter>
+      );
       await screen.findByText('No results found.');
     });
 
     it('recovers from error state on subsequent successful search', async () => {
       const user = userEvent.setup();
       mockSearchMovies.mockRejectedValueOnce(new Error('Network error'));
-      render(<App />);
-      await screen.findByText('Failed to fetch data. Please, try again.');
+      const setTestError = vi.fn();
+      const testError = false;
+      render(
+        <MemoryRouter initialEntries={['/?page=1']}>
+          <MainPage testError={testError} setTestError={setTestError} />
+        </MemoryRouter>
+      );
+      await screen.findByText('Network error');
       mockSearchMovies.mockResolvedValue({ movies: mockMovies });
       await user.click(screen.getByRole('button', { name: /search/i }));
       await screen.findByText('Title: Star Trek: Section 31');
       expect(
-        screen.queryByText('Failed to fetch data. Please, try again.')
+        screen.queryByText('Network error')
       ).not.toBeInTheDocument();
     });
   });
@@ -246,7 +408,13 @@ describe('App', () => {
   describe('State Management Tests', () => {
     it('updates displayed movies when API returns new results', async () => {
       const user = userEvent.setup();
-      render(<App />);
+      const setTestError = vi.fn();
+      const testError = false;
+      render(
+        <MemoryRouter initialEntries={['/?page=1']}>
+          <MainPage testError={testError} setTestError={setTestError} />
+        </MemoryRouter>
+      );
       await screen.findByText('Title: Star Trek: Section 31');
       const newMovies = [
         {
@@ -266,7 +434,13 @@ describe('App', () => {
 
     it('manages search term state correctly after user types', async () => {
       const user = userEvent.setup();
-      render(<App />);
+      const setTestError = vi.fn();
+      const testError = false;
+      render(
+        <MemoryRouter initialEntries={['/?page=1']}>
+          <MainPage testError={testError} setTestError={setTestError} />
+        </MemoryRouter>
+      );
       await waitFor(() => expect(mockSearchMovies).toHaveBeenCalledTimes(1));
       const input = screen.getByRole('textbox');
       await user.clear(input);
@@ -277,13 +451,19 @@ describe('App', () => {
     it('clears error state when new search is initiated', async () => {
       const user = userEvent.setup();
       mockSearchMovies.mockRejectedValueOnce(new Error('Network error'));
-      render(<App />);
-      await screen.findByText('Failed to fetch data. Please, try again.');
+      const setTestError = vi.fn();
+      const testError = false;
+      render(
+        <MemoryRouter initialEntries={['/?page=1']}>
+          <MainPage testError={testError} setTestError={setTestError} />
+        </MemoryRouter>
+      );
+      await screen.findByText('Network error');
       mockSearchMovies.mockResolvedValue({ movies: [] });
       await user.click(screen.getByRole('button', { name: /search/i }));
       await waitFor(() =>
         expect(
-          screen.queryByText('Failed to fetch data. Please, try again.')
+          screen.queryByText('Network error')
         ).not.toBeInTheDocument()
       );
     });

@@ -1,0 +1,8 @@
+.details-content h2 {
+  margin-top: 0px;
+}
+
+.details-loader {
+  font-size: 20px;
+  color: var(--dark-grey);
+}
