@@ -7,7 +7,12 @@ function useLocalStorage<T>(
   const [storedValue, setStoredValue] = useState<T>(() => {
     try {
       const item = localStorage.getItem(key);
-      return item ? (JSON.parse(item) as T) : initialValue;
+      if (item === null) return initialValue;
+      try {
+        return JSON.parse(item) as T;
+      } catch {
+        return item as unknown as T; 
+      }
     } catch {
       return initialValue;
     }
@@ -16,7 +21,8 @@ function useLocalStorage<T>(
   const setValue = (value: T) => {
     try {
       setStoredValue(value);
-      localStorage.setItem(key, JSON.stringify(value));
+      const toStore = typeof value === 'string' ? value : JSON.stringify(value);
+      localStorage.setItem(key, toStore);
     } catch {
       console.error('Error saving to localStorage');
     }

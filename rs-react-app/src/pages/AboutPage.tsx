@@ -11,7 +11,7 @@ export default function AboutPage() {
       <div className="about-content">
         <div className="about-header">About</div>
         <div>
-          Hi there 👋! I&apos;m Tatyana and I&apos;m a software developer
+          Hi there 👋! I&apos;m Tatyana and I&apos;m a software developer.
         </div>
         <div>I enjoy creating clean and beautiful web applications.</div>
         <br></br>
