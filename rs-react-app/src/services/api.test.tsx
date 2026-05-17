@@ -1,7 +1,6 @@
 import { searchMovies } from './api';
 import { mockMovies } from '../__tests__/mocks';
 
-
 describe('searchMovies', () => {
   beforeEach(() => {
     vi.stubGlobal('fetch', vi.fn());

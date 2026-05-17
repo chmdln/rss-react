@@ -10,7 +10,6 @@ vi.mock('./services/api', () => ({
 
 const mockSearchMovies = searchMovies as ReturnType<typeof vi.fn>;
 
-
 describe('App', () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -84,9 +83,7 @@ describe('App', () => {
 
     it('shows empty input on mount when localStorage has no saved term', async () => {
       render(<App />);
-      await waitFor(() =>
-        expect(screen.getByRole('textbox')).toHaveValue('')
-      );
+      await waitFor(() => expect(screen.getByRole('textbox')).toHaveValue(''));
     });
 
     it('overwrites existing localStorage value when new search is performed', async () => {
@@ -125,31 +122,31 @@ describe('App', () => {
   });
 
   describe('Error Handling', () => {
-  it('displays error message when API call fails', async () => {
-    mockSearchMovies.mockRejectedValue(new Error('Network error'));
-    render(<App />);
-    await screen.findByText('Failed to fetch data. Please, try again.');
-  });
+    it('displays error message when API call fails', async () => {
+      mockSearchMovies.mockRejectedValue(new Error('Network error'));
+      render(<App />);
+      await screen.findByText('Failed to fetch data. Please, try again.');
+    });
 
-  it('displays error message on 4xx API response', async () => {
-    mockSearchMovies.mockRejectedValue(new Error('404'));
-    render(<App />);
-    await screen.findByText('Failed to fetch data. Please, try again.');
-  });
+    it('displays error message on 4xx API response', async () => {
+      mockSearchMovies.mockRejectedValue(new Error('404'));
+      render(<App />);
+      await screen.findByText('Failed to fetch data. Please, try again.');
+    });
 
-  it('displays error message on 5xx API response', async () => {
-    mockSearchMovies.mockRejectedValue(new Error('500'));
-    render(<App />);
-    await screen.findByText('Failed to fetch data. Please, try again.');
-  });
+    it('displays error message on 5xx API response', async () => {
+      mockSearchMovies.mockRejectedValue(new Error('500'));
+      render(<App />);
+      await screen.findByText('Failed to fetch data. Please, try again.');
+    });
 
-  it('does not show movie cards when an error occurs', async () => {
-    mockSearchMovies.mockRejectedValue(new Error('Network error'));
-    render(<App />);
-    await screen.findByText('Failed to fetch data. Please, try again.');
-    expect(screen.queryByRole('heading')).not.toBeInTheDocument();
+    it('does not show movie cards when an error occurs', async () => {
+      mockSearchMovies.mockRejectedValue(new Error('Network error'));
+      render(<App />);
+      await screen.findByText('Failed to fetch data. Please, try again.');
+      expect(screen.queryByRole('heading')).not.toBeInTheDocument();
+    });
   });
-  }); 
 
   describe('Integration Tests', () => {
     it('makes initial API call on component mount', async () => {
@@ -173,8 +170,10 @@ describe('App', () => {
     it('shows loader during API call then hides it after response', async () => {
       let resolveSearch!: (value: unknown) => void;
       mockSearchMovies.mockReturnValue(
-        new Promise((resolve) => { resolveSearch = resolve; })
-      )
+        new Promise((resolve) => {
+          resolveSearch = resolve;
+        })
+      );
       render(<App />);
       expect(screen.getByText('Loading data')).toBeInTheDocument();
       resolveSearch({ movies: mockMovies });

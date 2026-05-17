@@ -1,17 +1,18 @@
 :root {
-    font-family: Arial, sans-serif;
-    --dark-grey: #636565; 
+  font-family: Arial, sans-serif;
+  --dark-grey: #636565;
 }
 
-html, body {
+html,
+body {
   height: 100%;
   margin: 0;
 }
 
 #root {
   min-height: 100vh;
-  display: flex; 
+  display: flex;
   flex-direction: column;
-  justify-content: start; 
+  justify-content: start;
   align-items: center;
 }

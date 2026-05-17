@@ -9,9 +9,7 @@ export default class SearchButton extends Component<Props> {
   render() {
     return (
       <>
-        <button 
-          onClick={this.props.onClickSearch} className="search-button"
-        >
+        <button onClick={this.props.onClickSearch} className="search-button">
           Search
         </button>
       </>

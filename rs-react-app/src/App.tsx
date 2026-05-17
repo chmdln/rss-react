@@ -13,7 +13,12 @@ export default function App() {
   return (
     <ErrorBoundary key={testError ? 'error' : 'ok'}>
       <Routes>
-        <Route path="/" element={<MainPage testError={testError} setTestError={setTestError} />}>
+        <Route
+          path="/"
+          element={
+            <MainPage testError={testError} setTestError={setTestError} />
+          }
+        >
           <Route path="/" element={<DetailsPage />} />
         </Route>
         <Route path="/about" element={<AboutPage />} />

@@ -1,14 +1,14 @@
 .not-found-page {
-    height: 100vh; 
-    display: flex; 
-    flex-direction: column;
-    justify-content: center; 
-    align-items: center;
-    row-gap: 60px; 
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  row-gap: 60px;
 }
 
 .not-found-content {
-    font-size: 45px; 
-    font-weight: bold; 
-    color: var(--dark-grey); 
+  font-size: 45px;
+  font-weight: bold;
+  color: var(--dark-grey);
 }

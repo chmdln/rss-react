@@ -6,9 +6,9 @@
   align-items: center;
 }
 .about-header {
-  font-size: 40px; 
-  font-weight: bold; 
-  margin-bottom: 20px; 
+  font-size: 40px;
+  font-weight: bold;
+  margin-bottom: 20px;
 }
 
 .about-content {
@@ -16,16 +16,16 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  margin-top: -200px; 
-  margin-bottom: 30px; 
-  border: 1px solid var(--dark-grey); 
-  border-radius: 5px; 
-  padding: 80px; 
-  font-size: 26px; 
-  color: var(--dark-grey); 
+  margin-top: -200px;
+  margin-bottom: 30px;
+  border: 1px solid var(--dark-grey);
+  border-radius: 5px;
+  padding: 80px;
+  font-size: 26px;
+  color: var(--dark-grey);
 }
 
 .rs-school-logo {
-  width: 120px; 
-  margin-top: 30px; 
+  width: 120px;
+  margin-top: 30px;
 }

@@ -1,13 +1,13 @@
 import './NavButton.css';
 
 type Props = {
-    name: string; 
-}
+  name: string;
+};
 
-export default function NavButton({name}: Props) {
-    return (
-        <>
-            <button className="nav-button"> { name } </button>
-        </>
-    )
+export default function NavButton({ name }: Props) {
+  return (
+    <>
+      <button className="nav-button"> {name} </button>
+    </>
+  );
 }

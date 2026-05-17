@@ -9,9 +9,7 @@ export default class ErrorButton extends Component<Props> {
   render() {
     return (
       <>
-        <button 
-          onClick={this.props.onClickError} className="error-button"
-        >
+        <button onClick={this.props.onClickError} className="error-button">
           Test Error
         </button>
       </>

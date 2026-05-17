@@ -1,58 +1,57 @@
 .pagination-container {
-    display: flex; 
-    column-gap: 10px; ;
-    margin-bottom: 20px; 
-    justify-content: center;
-    align-items: center;
-    margin-top: 40px; 
+  display: flex;
+  column-gap: 10px;
+  margin-bottom: 20px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 40px;
 }
 
 .pagination-button {
-    width: 50px; 
-    height: 50px; 
-    border: none; 
-    border-radius: 5px;
-    font-size: 16px; 
-    font-weight: 600; 
-    color: var(--dark-grey); 
-    cursor: pointer;
+  width: 50px;
+  height: 50px;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--dark-grey);
+  cursor: pointer;
 }
 
 .pagination-button.active {
-    background-color: #d1d0d0; 
+  background-color: #d1d0d0;
 }
 
 .pagination-button:hover {
-    background-color: #d1d0d0;
-    transition: 0.3s ease-in-out;
+  background-color: #d1d0d0;
+  transition: 0.3s ease-in-out;
 }
 
 .pagination-prev {
-    margin-right: 20px; 
+  margin-right: 20px;
 }
 
 .pagination-next {
-    margin-left: 20px;
+  margin-left: 20px;
 }
 
 .pagination-prev,
 .pagination-next {
-    display: flex; 
-    justify-content: center;
-    align-items: center;
-    width: 55px; 
-    height: 55px; 
-    border-radius: 50%; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
 }
 
 .pagination-prev:hover,
 .pagination-next:hover {
-    background-color: #d1d0d0;
-    transition: 0.3s ease-in-out; 
+  background-color: #d1d0d0;
+  transition: 0.3s ease-in-out;
 }
 
 .chevron-right,
 .chevron-left {
-    width: 30px; 
+  width: 30px;
 }
-
