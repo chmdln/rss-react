@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';  
-import { useSearchParams, Link } from 'react-router-dom';
+import { useSearchParams, Link, Outlet } from 'react-router-dom';
 import Search from '../components/search/Search';
 import MovieList from '../components/results/MovieList';
 import Loader from '../components/loader/Loader';
@@ -131,6 +131,7 @@ export default function MainPage({ testError, setTestError }: Props) {
         handlePrevButton={handlePrevButton}
         handleNextButton={handleNextButton}
       />
+      <Outlet />
       <ErrorButton onClickError={() => setTestError(true)} />
     </>
   );
