@@ -64,7 +64,6 @@ export default function MainPage({ testError, setTestError }: Props) {
       setError(null);
       const data = await searchMovies(searchTerm);
       setData(data.movies);
-      setSearchParams({ page: '1' });
       setTotalPages(Math.ceil(data.movies.length / PAGE_SIZE));
     } catch (error) {
       setError(error.message || 'Failed to fetch data. Please, try again.');
@@ -78,13 +77,7 @@ export default function MainPage({ testError, setTestError }: Props) {
     setStoredTerm(trimmed);
     setSearchTerm(trimmed);
     setTestError(false);
-    setSearchParams(
-      (prev) => {
-        const params = new URLSearchParams(prev);
-        params.delete('details');
-        return params;
-      }
-    );
+    setSearchParams({ page: '1' }); 
     await fetchData(searchTerm);
   }
 
@@ -146,12 +139,14 @@ export default function MainPage({ testError, setTestError }: Props) {
               )}
             </>
           )}
-          <Pagination
-            totalPages={totalPages}
-            currentPage={currentPage}
-            handlePrevButton={handlePrevButton}
-            handleNextButton={handleNextButton}
-          />
+          {currentPage <= totalPages  &&  <Pagination
+              totalPages={totalPages}
+              currentPage={currentPage}
+              handlePrevButton={handlePrevButton}
+              handleNextButton={handleNextButton}
+            />
+          }
+          
           <ErrorButton onClickError={() => setTestError(true)} />
         </div>
 
