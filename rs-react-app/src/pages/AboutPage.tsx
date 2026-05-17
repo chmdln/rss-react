@@ -10,10 +10,16 @@ export default function AboutPage() {
     <div className="about-page">
       <div className="about-content">
         <div className="about-header">About</div>
-        <div>Hi there 👋! I'm Tatyana and I'm a software developer</div>
+        <div>
+          Hi there 👋! I&apos;m Tatyana and I&apos;m a software developer
+        </div>
         <div>I enjoy creating clean and beautiful web applications.</div>
         <br></br>
-        <a href="https://rs.school/courses/reactjs" target="_blank">
+        <a
+          href="https://rs.school/courses/reactjs"
+          target="_blank"
+          rel="noreferrer"
+        >
           <img
             src={RschoolLogo}
             alt="RS School logo"

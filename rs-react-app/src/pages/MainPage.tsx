@@ -42,16 +42,19 @@ export default function MainPage({ testError, setTestError }: Props) {
   const isDetailsOpen = Boolean(currentMovieId);
 
   useEffect(() => {
-    setSearchParams((prev) => {
-      const params = new URLSearchParams(prev);
-      params.delete("details");
-  
-      if (!params.get("page")) {
-        params.set("page", "1");
-      }
-      return params;
-    }, { replace: true });
-  
+    setSearchParams(
+      (prev) => {
+        const params = new URLSearchParams(prev);
+        params.delete('details');
+
+        if (!params.get('page')) {
+          params.set('page', '1');
+        }
+        return params;
+      },
+      { replace: true }
+    );
+
     fetchData(searchTerm);
   }, []);
 
@@ -64,7 +67,7 @@ export default function MainPage({ testError, setTestError }: Props) {
       setSearchParams({ page: '1' });
       setTotalPages(Math.ceil(data.movies.length / PAGE_SIZE));
     } catch (error) {
-      setError('Failed to fetch data. Please, try again.');
+      setError(error.message || 'Failed to fetch data. Please, try again.');
     } finally {
       setLoading(false);
     }
@@ -146,9 +149,7 @@ export default function MainPage({ testError, setTestError }: Props) {
 
         {isDetailsOpen && (
           <div className="details-panel" onClick={(e) => e.stopPropagation()}>
-            <Outlet 
-              context={{handleCloseDetail, currentPage}} 
-            />
+            <Outlet context={{ handleCloseDetail, currentPage }} />
           </div>
         )}
       </div>

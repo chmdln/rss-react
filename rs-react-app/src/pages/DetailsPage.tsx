@@ -1,37 +1,36 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams, useOutletContext } from 'react-router-dom';
-import Loader from '../components/loader/Loader'; 
-import './DetailsPage.css'; 
+import './DetailsPage.css';
 
 type Person = {
-  name: string; 
-}
+  name: string;
+};
 
 type MovieDetails = {
   uid: string;
   title: string;
-  mainDirector: Person; 
+  mainDirector: Person;
   usReleaseDate: string;
-  screenplayAuthors: Person[];  
-  storyAuthors: Person[];  
-  directors: Person[];  
-  producers: Person[]; 
-  performers: Person[]; 
-  characters: Person[]; 
+  screenplayAuthors: Person[];
+  storyAuthors: Person[];
+  directors: Person[];
+  producers: Person[];
+  performers: Person[];
+  characters: Person[];
 };
 
 type ContextType = {
   handleCloseDetail: (page: string) => void;
-  currentPage: string;  
-}
+  currentPage: string;
+};
 
 export default function DetailsPage() {
   const [detail, setDetail] = useState<MovieDetails | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [id] = useSearchParams(); 
+  const [id] = useSearchParams();
   const { handleCloseDetail, currentPage } = useOutletContext<ContextType>();
-  const movieId = id.get('details'); 
+  const movieId = id.get('details');
 
   useEffect(() => {
     if (!movieId) return;
@@ -40,7 +39,9 @@ export default function DetailsPage() {
       try {
         setLoading(true);
         setError(null);
-        const res = await fetch(`https://stapi.co/api/v1/rest/movie?uid=${movieId}`);
+        const res = await fetch(
+          `https://stapi.co/api/v1/rest/movie?uid=${movieId}`
+        );
         if (!res.ok) {
           throw new Error('Failed to fetch movie data.');
         }
@@ -57,47 +58,37 @@ export default function DetailsPage() {
   }, [movieId]);
 
   if (loading) {
-    return (
-      <p className="loader">Loading movie details</p>
-    )
-  };
+    return <p className="loader">Loading movie details</p>;
+  }
 
   if (error) return <p>{error}</p>;
   if (!detail) return null;
 
-  const screenplayAuthors = (
-    detail.screenplayAuthors.map((author) => author.name).join(", ") 
-    || 'Unknown'
-  ); 
+  const screenplayAuthors =
+    detail.screenplayAuthors.map((author) => author.name).join(', ') ||
+    'Unknown';
 
-  const storyAuthors = (
-     detail.storyAuthors.map((author) => author.name).join(", ") 
-     || 'Unknown'
-  ); 
-  
-  const directors = (
-     detail.directors.map((dir) => dir.name).join(", ") 
-     || 'Unknown'
-  ); 
+  const storyAuthors =
+    detail.storyAuthors.map((author) => author.name).join(', ') || 'Unknown';
 
-  const producers = (
-    detail.producers.map((producer) => producer.name).join(", ") 
-    || 'Unknown'
-  ); 
+  const directors =
+    detail.directors.map((dir) => dir.name).join(', ') || 'Unknown';
 
-  const performers = (
-    detail.performers.map((perf) => perf.name).join(", ") 
-    || 'Unknown'
-  ); 
+  const producers =
+    detail.producers.map((producer) => producer.name).join(', ') || 'Unknown';
 
-  const characters = (
-    detail.characters.map((char) => char.name).join(", ") 
-    || 'Unknown'
-  ); 
+  const performers =
+    detail.performers.map((perf) => perf.name).join(', ') || 'Unknown';
+
+  const characters =
+    detail.characters.map((char) => char.name).join(', ') || 'Unknown';
 
   return (
     <div className="details-content">
-      <button className="close-btn" onClick={() => handleCloseDetail(currentPage)}>
+      <button
+        className="close-btn"
+        onClick={() => handleCloseDetail(currentPage)}
+      >
         ✕
       </button>
       <h2>Title: {detail.title}</h2>
