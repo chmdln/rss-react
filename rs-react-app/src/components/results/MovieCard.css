@@ -11,3 +11,15 @@
 .last-item {
   align-self: flex-start !important;
 }
+
+.card-header-wrapper {
+  display: flex; 
+  align-items: center;
+  width: 100%; 
+  justify-content: space-between;
+}
+
+.card-header-wrapper > input {
+  width: 20px; 
+  height: 20px; 
+}
