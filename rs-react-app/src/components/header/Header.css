@@ -16,6 +16,28 @@
   text-decoration: none;
 }
 
+.toggle-theme-btn {
+  position: absolute; 
+  right: 90%; 
+  padding: 8px 35px;
+  border: 1px solid #636565; 
+  border-radius: 40px;  
+  background-color: white;
+  cursor: pointer; 
+}
+
+.toggle-theme-btn.dark {
+  background-color: black;
+}
+
+.theme-icon {
+  width: 40px; 
+}
+
+.theme-icon.dark {
+  transform: rotate(10deg); 
+}
+
 @media screen and (max-width: 650px) {
   .about-link {
     right: 20px;

@@ -30,26 +30,14 @@ export default function MovieCard({
   const dispatch = useAppDispatch();
   const isSelected = useAppSelector((state) => {
     const found = state.selectedItems.items.some((m) => m.uid === uid);
-    console.log(uid, found, state.selectedItems.items.length);
     return found;
   });
   const [optimistic, setOptimistic] = useState(isSelected);
-  const clearedAt = useAppSelector((state) => state.selectedItems.clearedAt);
-  const [params, setParams] = useSearchParams(); 
-  const isFirstRender = useRef(true);
+  const [params] = useSearchParams(); 
 
   useEffect(() => {
     setOptimistic(isSelected);
   }, [isSelected]);
-
-
-  // useEffect(() => {
-  //   if (isFirstRender.current) {
-  //     isFirstRender.current = false;
-  //     return;
-  //   }
-  //   setOptimistic(false);
-  // }, [clearedAt]);
 
 
   async function handleCheckbox(e: React.ChangeEvent<HTMLInputElement>) {
