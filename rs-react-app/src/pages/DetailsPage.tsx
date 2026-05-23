@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams, useOutletContext } from 'react-router-dom';
+import { useTheme } from '../context/themeContext'; 
 import './DetailsPage.css';
 
 type Person = {
@@ -30,6 +31,7 @@ export default function DetailsPage() {
   const [error, setError] = useState<string | null>(null);
   const [id] = useSearchParams();
   const { handleCloseDetail, currentPage } = useOutletContext<ContextType>();
+  const { theme } = useTheme();
   const movieId = id.get('details');
 
   useEffect(() => {
@@ -86,7 +88,7 @@ export default function DetailsPage() {
     detail.characters.map((char) => char.name).join(', ') || 'Unknown';
 
   return (
-    <div className="details-content">
+    <div className={`details-content ${theme === 'dark' ? 'dark' : ''}`}>
       <button
         className="close-btn"
         onClick={() => handleCloseDetail(currentPage)}

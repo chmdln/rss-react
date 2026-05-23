@@ -22,6 +22,11 @@
   background-color: #d1d0d0;
 }
 
+.pagination-button.active.dark {
+  background-color: #404141;
+  color: white; 
+}
+
 .pagination-button:hover {
   background-color: #d1d0d0;
   transition: 0.3s ease-in-out;

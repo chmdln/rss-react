@@ -3,6 +3,25 @@
   --dark-grey: #636565;
 }
 
+:root[data-theme='light'] {
+  --bg-color: #ffffff;
+  --text-color: #000000;
+  --card-bg: #f5f5f5;
+  --border-color: #dddddd;
+}
+
+:root[data-theme='dark'] {
+  --bg-color: #1a1a1a;
+  --text-color: #636565;
+  --card-bg: #2a2a2a;
+  --border-color: #444444;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
 html,
 body {
   height: 100%;

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import chevronLeft from '../../assets/chevron-left.svg';
 import chevronRight from '../../assets/chevron-right.svg';
+import { useTheme } from '../../context/themeContext'; 
 import './Pagination.css';
 
 type Props = {
@@ -16,6 +17,8 @@ export default function Pagination({
   handlePrevButton,
   handleNextButton,
 }: Props) {
+  const { theme } = useTheme(); 
+
   const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
 
   return (
@@ -29,7 +32,10 @@ export default function Pagination({
       {pages.map((page) => (
         <Link key={page} to={`?page=${page}`}>
           <button
-            className={`pagination-button ${page === currentPage ? 'active' : ''}`}
+            className={`pagination-button 
+              ${page === currentPage ? 'active' : ''} 
+              ${theme === 'dark' ? 'dark' : ''}`
+            }
             key={page}
           >
             {page}
