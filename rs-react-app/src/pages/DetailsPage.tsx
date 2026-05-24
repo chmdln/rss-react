@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams, useOutletContext } from 'react-router-dom';
-import { useTheme } from '../context/themeContext';
+import { useTheme } from '../context/useTheme';
 import './DetailsPage.css';
 
 type Person = {

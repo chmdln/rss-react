@@ -4,7 +4,7 @@ type Person = {
   name: string;
 };
 
-type MovieDetails = {
+export type MovieDetails = {
   uid: string;
   title: string;
   mainDirector: Person;
@@ -21,12 +21,14 @@ type MovieDetails = {
 type SelectedItemsState = {
   items: MovieDetails[];
   pendingCount: number;
+  pendingUids: string[];
   clearedAt: number;
 };
 
 const initialState: SelectedItemsState = {
   items: [],
   pendingCount: 0,
+  pendingUids: [],
   clearedAt: 0,
 };
 
@@ -40,23 +42,26 @@ const selectedItemsSlice = createSlice({
         state.items = state.items.filter((m) => m.uid !== action.payload.uid);
       } else {
         state.items.push(action.payload);
+        state.pendingUids = state.pendingUids.filter((uid) => uid !== action.payload.uid);
         state.pendingCount = 0;
       }
     },
     clearAll(state) {
       state.items = [];
       state.pendingCount = 0;
+      state.pendingUids = [];
       state.clearedAt = Date.now();
     },
-    incrementPending(state) {
+    addPendingUid(state, action: PayloadAction<string>) {
+      state.pendingUids.push(action.payload);
       state.pendingCount += 1;
     },
-    decrementPending(state) {
+    removePendingUid(state, action: PayloadAction<string>) {
+      state.pendingUids = state.pendingUids.filter((uid) => uid !== action.payload);
       state.pendingCount = Math.max(0, state.pendingCount - 1);
     },
   },
 });
 
-export const { toggleItem, clearAll, incrementPending, decrementPending } =
-  selectedItemsSlice.actions;
+export const { toggleItem, clearAll, addPendingUid, removePendingUid } = selectedItemsSlice.actions;
 export default selectedItemsSlice.reducer;

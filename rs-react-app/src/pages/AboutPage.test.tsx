@@ -54,7 +54,6 @@ describe('AboutPage', () => {
 
   it('navigates to "/" when Back to Main is clicked', async () => {
     const user = userEvent.setup();
-    let currentPath = '';
 
     render(
       <MemoryRouter initialEntries={['/about']}>

@@ -5,7 +5,7 @@ import MainPage from './pages/MainPage';
 import DetailsPage from './pages/DetailsPage';
 import AboutPage from './pages/AboutPage';
 import NotFoundPage from './pages/NotFoundPage';
-import { useTheme } from './context/themeContext';
+import { useTheme } from './context/useTheme';
 import lightThemeIcon from './assets/light-theme.svg';
 import darkThemeIcon from './assets/dark-theme.svg';
 import './App.css';

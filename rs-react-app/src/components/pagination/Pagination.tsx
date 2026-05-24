@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import chevronLeft from '../../assets/chevron-left.svg';
 import chevronRight from '../../assets/chevron-right.svg';
-import { useTheme } from '../../context/themeContext';
+import { useTheme } from '../../context/useTheme';
 import './Pagination.css';
 
 type Props = {
