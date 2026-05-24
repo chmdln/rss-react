@@ -1,0 +1,23 @@
+.toggle-theme-btn {
+  position: absolute;
+  right: 90%;
+  padding: 8px 35px;
+  margin-top: 20px;
+  border: 1px solid #636565;
+  border-radius: 40px;
+  background-color: white;
+  z-index: 9999;
+  cursor: pointer;
+}
+
+.toggle-theme-btn.dark {
+  background-color: black;
+}
+
+.theme-icon {
+  width: 40px;
+}
+
+.theme-icon.dark {
+  transform: rotate(10deg);
+}

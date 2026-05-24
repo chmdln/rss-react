@@ -1,0 +1,12 @@
+.error-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.error-message {
+  font-size: 40px;
+  font-weight: bold;
+  color: rgb(101, 99, 99);
+}
