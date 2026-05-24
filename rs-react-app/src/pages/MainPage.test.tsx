@@ -247,24 +247,17 @@ describe('Main Page', () => {
   describe('Pagination', () => {
     it('navigates to next page when next button is clicked', async () => {
       const user = userEvent.setup();
-      mockSearchMovies.mockResolvedValue({
-        movies: [
-          ...mockMovies,
-          ...mockMovies,
-          ...mockMovies,
-          ...mockMovies,
-          ...mockMovies,
-          ...mockMovies,
-          ...mockMovies,
-        ],
-      });
+      const manyMovies = Array.from({ length: 7 }, (_, i) => ({
+        uid: `MOMA000000${i + 1}`,
+        title: `Star Trek ${i + 1}`,
+        mainDirector: { name: 'Some Director' },
+        usReleaseDate: '2024-01-01',
+      }));
+      mockSearchMovies.mockResolvedValue({ movies: manyMovies });
       renderMainPage();
       await waitFor(() => expect(mockSearchMovies).toHaveBeenCalledTimes(1));
       await user.click(screen.getByAltText('Right chevron'));
-      expect(
-        window.location.search ||
-          new URL(window.location.href).searchParams.get('page')
-      ).toBeDefined();
+      expect(screen.getByText('Title: Star Trek 7')).toBeInTheDocument();
     });
 
     it('does not navigate before page 1 when prev button is clicked on first page', async () => {
