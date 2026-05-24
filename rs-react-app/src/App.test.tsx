@@ -38,15 +38,17 @@ describe('App', () => {
   });
 
   describe('Theme toggle button', () => {
-    it('renders the theme toggle button', () => {
+    it('renders the theme toggle button', async () => {
       renderApp();
       expect(
         screen.getByRole('button', { name: /theme icon/i })
       ).toBeInTheDocument();
+      await waitFor(() => expect(mockSearchMovies).toHaveBeenCalledTimes(1));
     });
 
-    it('sets data-theme to light by default', () => {
+    it('sets data-theme to light by default', async () => {
       renderApp();
+      await waitFor(() => expect(mockSearchMovies).toHaveBeenCalledTimes(1));
       expect(document.documentElement.getAttribute('data-theme')).toBe('light');
     });
 
