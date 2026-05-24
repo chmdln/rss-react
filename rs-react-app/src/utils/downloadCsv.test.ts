@@ -1,5 +1,5 @@
 import { downloadCsv } from './downloadCsv';
-import { type Mock } from 'vitest'; 
+import { type Mock } from 'vitest';
 
 const mockMovie = {
   uid: 'MOMA0000001',
@@ -16,19 +16,18 @@ const mockMovie = {
 };
 
 describe('downloadCsv', () => {
-let createObjectURLMock: Mock<() => string>;
-let revokeObjectURLMock: Mock<() => void>;
-let clickMock: Mock<() => void>;
-let linkElement: HTMLAnchorElement;
+  let createObjectURLMock: Mock<() => string>;
+  let revokeObjectURLMock: Mock<() => void>;
+  let clickMock: Mock<() => void>;
+  let linkElement: HTMLAnchorElement;
 
   beforeEach(() => {
     createObjectURLMock = vi.fn(() => 'blob:mock-url') as Mock<() => string>;
     revokeObjectURLMock = vi.fn() as Mock<() => void>;
     clickMock = vi.fn() as Mock<() => void>;
 
-
     URL.createObjectURL = createObjectURLMock as typeof URL.createObjectURL;
-    URL.revokeObjectURL = revokeObjectURLMock as typeof URL.revokeObjectURL;    
+    URL.revokeObjectURL = revokeObjectURLMock as typeof URL.revokeObjectURL;
 
     linkElement = document.createElement('a');
     linkElement.click = clickMock;
@@ -73,15 +72,6 @@ let linkElement: HTMLAnchorElement;
   });
 
   describe('CSV content', () => {
-    function getCsvContent(): string {
-      const blob = createObjectURLMock.mock.calls[0][0] as Blob;
-      return new Promise<string>((resolve) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result as string);
-        reader.readAsText(blob);
-      }) as unknown as string;
-    }
-
     async function getParsedCsv(): Promise<string[][]> {
       const blob = createObjectURLMock.mock.calls[0][0] as Blob;
       const text = await new Promise<string>((resolve) => {
@@ -91,9 +81,7 @@ let linkElement: HTMLAnchorElement;
       });
       return text
         .split('\n')
-        .map((row) =>
-          row.split(',').map((cell) => cell.replace(/^"|"$/g, ''))
-        );
+        .map((row) => row.split(',').map((cell) => cell.replace(/^"|"$/g, '')));
     }
 
     it('includes correct headers', async () => {
