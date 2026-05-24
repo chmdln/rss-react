@@ -11,9 +11,8 @@ import useLocalStorage from '../hooks/useLocalStorage';
 import Pagination from '../components/pagination/Pagination';
 import Header from '../components/header/Header';
 import Flyout from '../components/flyout/Flyout';
-import { type Movie } from '../types'; 
+import { type Movie } from '../types';
 import './MainPage.css';
-
 
 type Props = {
   testError: boolean;

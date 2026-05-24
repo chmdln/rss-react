@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams, useOutletContext } from 'react-router-dom';
 import { useTheme } from '../context/useTheme';
-import { type Person, type Movie } from '../types'; 
+import { type Person, type Movie } from '../types';
 import './DetailsPage.css';
-
 
 type MovieDetails = Movie & {
   screenplayAuthors: Person[];

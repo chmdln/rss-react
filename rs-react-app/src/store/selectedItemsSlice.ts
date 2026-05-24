@@ -1,6 +1,5 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import { type Person, type Movie } from '../types'; 
-
+import { type Person, type Movie } from '../types';
 
 export type MovieDetails = Movie & {
   screenplayAuthors: Person[];
@@ -36,7 +35,9 @@ const selectedItemsSlice = createSlice({
         state.items = state.items.filter((m) => m.uid !== action.payload.uid);
       } else {
         state.items.push(action.payload);
-        state.pendingUids = state.pendingUids.filter((uid) => uid !== action.payload.uid);
+        state.pendingUids = state.pendingUids.filter(
+          (uid) => uid !== action.payload.uid
+        );
         state.pendingCount = 0;
       }
     },
@@ -51,11 +52,14 @@ const selectedItemsSlice = createSlice({
       state.pendingCount += 1;
     },
     removePendingUid(state, action: PayloadAction<string>) {
-      state.pendingUids = state.pendingUids.filter((uid) => uid !== action.payload);
+      state.pendingUids = state.pendingUids.filter(
+        (uid) => uid !== action.payload
+      );
       state.pendingCount = Math.max(0, state.pendingCount - 1);
     },
   },
 });
 
-export const { toggleItem, clearAll, addPendingUid, removePendingUid } = selectedItemsSlice.actions;
+export const { toggleItem, clearAll, addPendingUid, removePendingUid } =
+  selectedItemsSlice.actions;
 export default selectedItemsSlice.reducer;

@@ -1,9 +1,12 @@
 import { useSearchParams } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
-import { toggleItem, addPendingUid, removePendingUid } from '../../store/selectedItemsSlice';
-import { type Movie } from '../../types'; 
+import {
+  toggleItem,
+  addPendingUid,
+  removePendingUid,
+} from '../../store/selectedItemsSlice';
+import { type Movie } from '../../types';
 import './MovieCard.css';
-
 
 type Props = Movie & {
   handleOpenDetail: () => void;
@@ -32,11 +35,21 @@ export default function MovieCard({
     e.stopPropagation();
 
     if (isSelected) {
-      dispatch(toggleItem({
-        uid, title, mainDirector, usReleaseDate,
-        screenplayAuthors: [], storyAuthors: [], directors: [],
-        producers: [], performers: [], characters: [], detailsUrl: '',
-      }));
+      dispatch(
+        toggleItem({
+          uid,
+          title,
+          mainDirector,
+          usReleaseDate,
+          screenplayAuthors: [],
+          storyAuthors: [],
+          directors: [],
+          producers: [],
+          performers: [],
+          characters: [],
+          detailsUrl: '',
+        })
+      );
       return;
     }
 
@@ -47,10 +60,12 @@ export default function MovieCard({
       if (!res.ok) throw new Error('Failed to fetch movie data.');
       const data = await res.json();
       const currentPage = params.get('page') || '1';
-      dispatch(toggleItem({
-        ...data.movie,
-        detailsUrl: `${window.location.origin}/?page=${currentPage}&details=${uid}`,
-      }));
+      dispatch(
+        toggleItem({
+          ...data.movie,
+          detailsUrl: `${window.location.origin}/?page=${currentPage}&details=${uid}`,
+        })
+      );
     } catch {
       dispatch(removePendingUid(uid));
     }

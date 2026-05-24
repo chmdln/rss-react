@@ -1,6 +1,9 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes, Outlet } from 'react-router-dom';
+import { Provider } from 'react-redux';
+import { store } from '../store/store';
+import { ThemeProvider } from '../context/ThemeProvider';
 import DetailsPage from './DetailsPage';
 
 const mockHandleCloseDetail = vi.fn();
@@ -19,25 +22,29 @@ const mockMovie = {
   characters: [{ name: 'James T. Kirk' }, { name: 'Spock' }],
 };
 
-function renderDetailsPage(movieId = 'MOMA0000001') {
-  function ParentWithOutlet() {
-    return (
-      <Outlet
-        context={{
-          handleCloseDetail: mockHandleCloseDetail,
-          currentPage: mockCurrentPage,
-        }}
-      />
-    );
-  }
+function ParentWithOutlet() {
+  return (
+    <Outlet
+      context={{
+        handleCloseDetail: mockHandleCloseDetail,
+        currentPage: mockCurrentPage,
+      }}
+    />
+  );
+}
 
+function renderDetailsPage(movieId = 'MOMA0000001') {
   return render(
     <MemoryRouter initialEntries={[`/?page=1&details=${movieId}`]}>
-      <Routes>
-        <Route path="/" element={<ParentWithOutlet />}>
-          <Route index element={<DetailsPage />} />
-        </Route>
-      </Routes>
+      <Provider store={store}>
+        <ThemeProvider>
+          <Routes>
+            <Route path="/" element={<ParentWithOutlet />}>
+              <Route index element={<DetailsPage />} />
+            </Route>
+          </Routes>
+        </ThemeProvider>
+      </Provider>
     </MemoryRouter>
   );
 }
@@ -49,10 +56,7 @@ describe('DetailsPage', () => {
 
   describe('Loading state', () => {
     it('shows loading indicator while fetching', () => {
-      vi.stubGlobal(
-        'fetch',
-        vi.fn(() => new Promise(() => {}))
-      ); // never resolves
+      vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})));
       renderDetailsPage();
       expect(screen.getByText('Loading movie details')).toBeInTheDocument();
     });
@@ -194,26 +198,19 @@ describe('DetailsPage', () => {
 
   describe('No movie id', () => {
     it('renders nothing when details param is missing', () => {
-      function ParentWithOutlet() {
-        return (
-          <Outlet
-            context={{
-              handleCloseDetail: mockHandleCloseDetail,
-              currentPage: mockCurrentPage,
-            }}
-          />
-        );
-      }
       render(
         <MemoryRouter initialEntries={['/?page=1']}>
-          <Routes>
-            <Route path="/" element={<ParentWithOutlet />}>
-              <Route index element={<DetailsPage />} />
-            </Route>
-          </Routes>
+          <Provider store={store}>
+            <ThemeProvider>
+              <Routes>
+                <Route path="/" element={<ParentWithOutlet />}>
+                  <Route index element={<DetailsPage />} />
+                </Route>
+              </Routes>
+            </ThemeProvider>
+          </Provider>
         </MemoryRouter>
       );
-      // no fetch, no content
       expect(screen.queryByText(/title:/i)).not.toBeInTheDocument();
       expect(fetch).not.toHaveBeenCalled();
     });

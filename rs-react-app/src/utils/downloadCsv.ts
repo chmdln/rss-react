@@ -1,5 +1,4 @@
-import { type Person, type Movie } from '../types'; 
-
+import { type Person, type Movie } from '../types';
 
 type MovieDetails = Movie & {
   screenplayAuthors: Person[];

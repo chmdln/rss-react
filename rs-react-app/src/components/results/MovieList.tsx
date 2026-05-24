@@ -1,7 +1,6 @@
 import MovieCard from './MovieCard';
-import { type Movie } from '../../types'; 
+import { type Movie } from '../../types';
 import './MovieList.css';
-
 
 type Props = {
   data: Movie[];
