@@ -1,14 +1,7 @@
 import MovieCard from './MovieCard';
+import { type Movie } from '../../types'; 
 import './MovieList.css';
 
-type Movie = {
-  uid: string;
-  title: string;
-  mainDirector: {
-    name: string;
-  };
-  usReleaseDate: string;
-};
 
 type Props = {
   data: Movie[];

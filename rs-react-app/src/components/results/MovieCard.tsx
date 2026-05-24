@@ -1,17 +1,11 @@
 import { useSearchParams } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { toggleItem, addPendingUid, removePendingUid } from '../../store/selectedItemsSlice';
+import { type Movie } from '../../types'; 
 import './MovieCard.css';
 
-type Person = {
-  name: string;
-};
 
-type Props = {
-  uid: string;
-  title: string;
-  mainDirector: Person;
-  usReleaseDate: string;
+type Props = Movie & {
   handleOpenDetail: () => void;
   last: boolean;
 };

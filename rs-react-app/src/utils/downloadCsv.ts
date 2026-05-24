@@ -1,12 +1,7 @@
-type Person = {
-  name: string;
-};
+import { type Person, type Movie } from '../types'; 
 
-type MovieDetails = {
-  uid: string;
-  title: string;
-  mainDirector: Person;
-  usReleaseDate: string;
+
+type MovieDetails = Movie & {
   screenplayAuthors: Person[];
   storyAuthors: Person[];
   directors: Person[];

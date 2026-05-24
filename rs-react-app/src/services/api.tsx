@@ -1,13 +1,7 @@
+import { type Movie } from '../types'; 
+
 const BASE_URL = 'https://stapi.co/api/v1/rest/movie/search?pageNumber=0';
 
-type Movie = {
-  uid: string;
-  title: string;
-  mainDirector: {
-    name: string;
-  };
-  usReleaseDate: string;
-};
 
 export async function searchMovies(
   searchTerm: string

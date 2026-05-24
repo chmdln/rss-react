@@ -1,14 +1,8 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import { type Person, type Movie } from '../types'; 
 
-type Person = {
-  name: string;
-};
 
-export type MovieDetails = {
-  uid: string;
-  title: string;
-  mainDirector: Person;
-  usReleaseDate: string;
+export type MovieDetails = Movie & {
   screenplayAuthors: Person[];
   storyAuthors: Person[];
   directors: Person[];
