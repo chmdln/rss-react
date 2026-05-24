@@ -126,18 +126,23 @@ describe('MovieCard', () => {
     });
 
     it('renders checked when item is already in store', () => {
-      renderMovieCard({}, {
-        items: [{
-          ...mockMovie,
-          screenplayAuthors: [],
-          storyAuthors: [],
-          directors: [],
-          producers: [],
-          performers: [],
-          characters: [],
-          detailsUrl: '',
-        }],
-      });
+      renderMovieCard(
+        {},
+        {
+          items: [
+            {
+              ...mockMovie,
+              screenplayAuthors: [],
+              storyAuthors: [],
+              directors: [],
+              producers: [],
+              performers: [],
+              characters: [],
+              detailsUrl: '',
+            },
+          ],
+        }
+      );
       expect(screen.getByRole('checkbox')).toBeChecked();
     });
 
@@ -173,25 +178,25 @@ describe('MovieCard', () => {
     });
 
     it('dispatches toggleItem to remove item when already selected', async () => {
-        const user = userEvent.setup();
-        const preloadedItem = {
-          ...mockMovie,
-          screenplayAuthors: [],
-          storyAuthors: [],
-          directors: [],
-          producers: [],
-          performers: [],
-          characters: [],
-          detailsUrl: '',
-        };
-      
-        const { store } = renderMovieCard({}, { items: [preloadedItem] });
-        expect(screen.getByRole('checkbox')).toBeChecked();
-        await user.click(screen.getByRole('checkbox'));
-        await waitFor(() =>
-          expect(store.getState().selectedItems.items).toHaveLength(0)
-        );
-      });
+      const user = userEvent.setup();
+      const preloadedItem = {
+        ...mockMovie,
+        screenplayAuthors: [],
+        storyAuthors: [],
+        directors: [],
+        producers: [],
+        performers: [],
+        characters: [],
+        detailsUrl: '',
+      };
+
+      const { store } = renderMovieCard({}, { items: [preloadedItem] });
+      expect(screen.getByRole('checkbox')).toBeChecked();
+      await user.click(screen.getByRole('checkbox'));
+      await waitFor(() =>
+        expect(store.getState().selectedItems.items).toHaveLength(0)
+      );
+    });
 
     it('removes pendingUid when fetch fails', async () => {
       const user = userEvent.setup();
@@ -204,9 +209,9 @@ describe('MovieCard', () => {
       await user.click(screen.getByRole('checkbox'));
 
       await waitFor(() =>
-        expect(
-          store.getState().selectedItems.pendingUids
-        ).not.toContain('MOMA0000001')
+        expect(store.getState().selectedItems.pendingUids).not.toContain(
+          'MOMA0000001'
+        )
       );
       expect(store.getState().selectedItems.items).toHaveLength(0);
     });
@@ -222,9 +227,9 @@ describe('MovieCard', () => {
       await user.click(screen.getByRole('checkbox'));
 
       await waitFor(() =>
-        expect(
-          store.getState().selectedItems.pendingUids
-        ).not.toContain('MOMA0000001')
+        expect(store.getState().selectedItems.pendingUids).not.toContain(
+          'MOMA0000001'
+        )
       );
     });
   });

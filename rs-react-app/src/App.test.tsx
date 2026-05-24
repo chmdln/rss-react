@@ -40,7 +40,9 @@ describe('App', () => {
   describe('Theme toggle button', () => {
     it('renders the theme toggle button', () => {
       renderApp();
-      expect(screen.getByRole('button', { name: /theme icon/i })).toBeInTheDocument();
+      expect(
+        screen.getByRole('button', { name: /theme icon/i })
+      ).toBeInTheDocument();
     });
 
     it('sets data-theme to light by default', () => {
@@ -64,7 +66,9 @@ describe('App', () => {
       await user.click(btn);
       await user.click(btn);
       await waitFor(() =>
-        expect(document.documentElement.getAttribute('data-theme')).toBe('light')
+        expect(document.documentElement.getAttribute('data-theme')).toBe(
+          'light'
+        )
       );
     });
 
@@ -87,12 +91,16 @@ describe('App', () => {
 
     it('is visible on the about page', async () => {
       renderApp('/about');
-      expect(screen.getByRole('button', { name: /theme icon/i })).toBeInTheDocument();
+      expect(
+        screen.getByRole('button', { name: /theme icon/i })
+      ).toBeInTheDocument();
     });
 
     it('is visible on the 404 page', async () => {
       renderApp('/unknown-route');
-      expect(screen.getByRole('button', { name: /theme icon/i })).toBeInTheDocument();
+      expect(
+        screen.getByRole('button', { name: /theme icon/i })
+      ).toBeInTheDocument();
     });
   });
 });

@@ -12,9 +12,7 @@ vi.mock('../services/api', () => ({
 const mockSearchMovies = searchMovies as ReturnType<typeof vi.fn>;
 
 function renderMainPage() {
-  return renderWithStore(
-    <MainPage testError={false} setTestError={vi.fn()} />
-  );
+  return renderWithStore(<MainPage testError={false} setTestError={vi.fn()} />);
 }
 
 describe('Main Page', () => {
@@ -90,9 +88,7 @@ describe('Main Page', () => {
 
     it('shows empty input on mount when localStorage has no saved term', async () => {
       renderMainPage();
-      await waitFor(() =>
-        expect(screen.getByRole('textbox')).toHaveValue('')
-      );
+      await waitFor(() => expect(screen.getByRole('textbox')).toHaveValue(''));
     });
 
     it('overwrites existing localStorage value when new search is performed', async () => {
@@ -178,7 +174,9 @@ describe('Main Page', () => {
     it('shows loader during API call then hides it after response', async () => {
       let resolveSearch!: (value: unknown) => void;
       mockSearchMovies.mockReturnValue(
-        new Promise((resolve) => { resolveSearch = resolve; })
+        new Promise((resolve) => {
+          resolveSearch = resolve;
+        })
       );
       renderMainPage();
       expect(screen.getByText('Loading data')).toBeInTheDocument();
@@ -249,13 +247,26 @@ describe('Main Page', () => {
   describe('Pagination', () => {
     it('navigates to next page when next button is clicked', async () => {
       const user = userEvent.setup();
-      mockSearchMovies.mockResolvedValue({ movies: [...mockMovies, ...mockMovies, ...mockMovies, ...mockMovies, ...mockMovies, ...mockMovies, ...mockMovies] });
+      mockSearchMovies.mockResolvedValue({
+        movies: [
+          ...mockMovies,
+          ...mockMovies,
+          ...mockMovies,
+          ...mockMovies,
+          ...mockMovies,
+          ...mockMovies,
+          ...mockMovies,
+        ],
+      });
       renderMainPage();
       await waitFor(() => expect(mockSearchMovies).toHaveBeenCalledTimes(1));
       await user.click(screen.getByAltText('Right chevron'));
-      expect(window.location.search || new URL(window.location.href).searchParams.get('page')).toBeDefined();
+      expect(
+        window.location.search ||
+          new URL(window.location.href).searchParams.get('page')
+      ).toBeDefined();
     });
-  
+
     it('does not navigate before page 1 when prev button is clicked on first page', async () => {
       const user = userEvent.setup();
       renderMainPage();
@@ -265,7 +276,7 @@ describe('Main Page', () => {
       expect(screen.queryByText(/no results/i)).not.toBeInTheDocument();
     });
   });
-  
+
   describe('Details panel', () => {
     it('does not render details panel when details param is absent', async () => {
       renderMainPage();
@@ -273,7 +284,7 @@ describe('Main Page', () => {
       expect(document.querySelector('.details-panel')).not.toBeInTheDocument();
     });
   });
-  
+
   describe('Error fallback message', () => {
     it('displays fallback error message when error has no message property', async () => {
       mockSearchMovies.mockRejectedValue({});
@@ -350,7 +361,7 @@ describe('Main Page', () => {
           })
         )
       );
-  
+
       renderMainPage();
       await waitFor(() => expect(mockSearchMovies).toHaveBeenCalledTimes(1));
       const checkboxes = screen.getAllByRole('checkbox');
@@ -359,7 +370,7 @@ describe('Main Page', () => {
         expect(screen.getByText(/item.*selected/i)).toBeInTheDocument()
       );
     });
-  
+
     it('hides flyout when unselect all is clicked', async () => {
       const user = userEvent.setup();
       vi.stubGlobal(
@@ -385,7 +396,7 @@ describe('Main Page', () => {
           })
         )
       );
-  
+
       renderMainPage();
       await waitFor(() => expect(mockSearchMovies).toHaveBeenCalledTimes(1));
       const checkboxes = screen.getAllByRole('checkbox');

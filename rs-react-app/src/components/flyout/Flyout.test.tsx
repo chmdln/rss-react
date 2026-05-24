@@ -5,7 +5,9 @@ import { render } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import { MemoryRouter } from 'react-router-dom';
 import { ThemeProvider } from '../../context/ThemeProvider';
-import selectedItemsReducer, { type MovieDetails } from '../../store/selectedItemsSlice';
+import selectedItemsReducer, {
+  type MovieDetails,
+} from '../../store/selectedItemsSlice';
 import Flyout from './Flyout';
 import * as downloadCsvModule from '../../utils/downloadCsv';
 
@@ -112,7 +114,9 @@ describe('Flyout', () => {
 
     it('calls downloadCsv with selected items when Download is clicked', async () => {
       const user = userEvent.setup();
-      const spy = vi.spyOn(downloadCsvModule, 'downloadCsv').mockImplementation(() => {});
+      const spy = vi
+        .spyOn(downloadCsvModule, 'downloadCsv')
+        .mockImplementation(() => {});
       renderFlyout([mockMovie]);
       await user.click(screen.getByRole('button', { name: /download/i }));
       expect(spy).toHaveBeenCalledWith([mockMovie]);

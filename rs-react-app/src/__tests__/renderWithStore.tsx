@@ -16,9 +16,7 @@ export function renderWithStore(
   return render(
     <MemoryRouter initialEntries={[initialEntry]}>
       <Provider store={store}>
-        <ThemeProvider>
-          {ui}
-        </ThemeProvider>
+        <ThemeProvider>{ui}</ThemeProvider>
       </Provider>
     </MemoryRouter>
   );

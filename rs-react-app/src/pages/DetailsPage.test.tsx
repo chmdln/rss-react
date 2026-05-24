@@ -56,7 +56,10 @@ describe('DetailsPage', () => {
 
   describe('Loading state', () => {
     it('shows loading indicator while fetching', () => {
-      vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})));
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(() => new Promise(() => {}))
+      );
       renderDetailsPage();
       expect(screen.getByText('Loading movie details')).toBeInTheDocument();
     });
