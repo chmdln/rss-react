@@ -2,9 +2,11 @@ import { useState, useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { toggleItem } from '../../store/selectedItemsSlice';
-import { incrementPending, decrementPending } from '../../store/selectedItemsSlice';
+import {
+  incrementPending,
+  decrementPending,
+} from '../../store/selectedItemsSlice';
 import './MovieCard.css';
-
 
 type Person = {
   name: string;
@@ -33,37 +35,49 @@ export default function MovieCard({
     return found;
   });
   const [optimistic, setOptimistic] = useState(isSelected);
-  const [params] = useSearchParams(); 
+  const [params] = useSearchParams();
 
   useEffect(() => {
     setOptimistic(isSelected);
   }, [isSelected]);
 
-
   async function handleCheckbox(e: React.ChangeEvent<HTMLInputElement>) {
     e.stopPropagation();
-  
+
     if (isSelected) {
       setOptimistic(false);
-      dispatch(toggleItem({ uid, title, mainDirector, usReleaseDate,
-        screenplayAuthors: [], storyAuthors: [], directors: [],
-        producers: [], performers: [], characters: [], detailsUrl: ''
-      }));
+      dispatch(
+        toggleItem({
+          uid,
+          title,
+          mainDirector,
+          usReleaseDate,
+          screenplayAuthors: [],
+          storyAuthors: [],
+          directors: [],
+          producers: [],
+          performers: [],
+          characters: [],
+          detailsUrl: '',
+        })
+      );
       return;
     }
-  
+
     setOptimistic(true);
     dispatch(incrementPending());
-  
+
     try {
       const res = await fetch(`https://stapi.co/api/v1/rest/movie?uid=${uid}`);
       if (!res.ok) throw new Error('Failed to fetch movie data.');
       const data = await res.json();
       const currentPage = params.get('page') || '1';
-      dispatch(toggleItem({
-        ...data.movie,
-        detailsUrl: `${window.location.origin}/?page=${currentPage}&details=${uid}`,
-      })); // resets pendingCount to 0 inside
+      dispatch(
+        toggleItem({
+          ...data.movie,
+          detailsUrl: `${window.location.origin}/?page=${currentPage}&details=${uid}`,
+        })
+      ); // resets pendingCount to 0 inside
     } catch {
       setOptimistic(false);
       dispatch(decrementPending());

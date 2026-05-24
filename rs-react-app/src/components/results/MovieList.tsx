@@ -24,7 +24,7 @@ export default function MovieList({ data, handleOpenDetail }: Props) {
             key={movie.uid}
             {...movie}
             handleOpenDetail={() => handleOpenDetail(movie.uid)}
-            last={index === data.length-1}
+            last={index === data.length - 1}
           />
         );
       })}

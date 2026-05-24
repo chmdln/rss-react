@@ -5,15 +5,14 @@ import MainPage from './pages/MainPage';
 import DetailsPage from './pages/DetailsPage';
 import AboutPage from './pages/AboutPage';
 import NotFoundPage from './pages/NotFoundPage';
-import { useTheme } from './context/themeContext'; 
-import lightThemeIcon from './assets/light-theme.svg'; 
+import { useTheme } from './context/themeContext';
+import lightThemeIcon from './assets/light-theme.svg';
 import darkThemeIcon from './assets/dark-theme.svg';
-import './App.css'; 
-
+import './App.css';
 
 export default function App() {
   const [testError, setTestError] = useState(false);
-  const { theme, toggleTheme } = useTheme(); 
+  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -21,16 +20,15 @@ export default function App() {
 
   return (
     <ErrorBoundary key={testError ? 'error' : 'ok'}>
-      <button 
-        onClick={toggleTheme} 
+      <button
+        onClick={toggleTheme}
         className={`toggle-theme-btn ${theme === 'dark' ? 'dark' : ''}`}
       >
-          <img src={theme === 'light' 
-            ? lightThemeIcon 
-            : darkThemeIcon} 
-            alt="Theme icon" 
-            className={`theme-icon ${theme === 'dark' ? 'dark' : ''}`}
-          />
+        <img
+          src={theme === 'light' ? lightThemeIcon : darkThemeIcon}
+          alt="Theme icon"
+          className={`theme-icon ${theme === 'dark' ? 'dark' : ''}`}
+        />
       </button>
       <Routes>
         <Route

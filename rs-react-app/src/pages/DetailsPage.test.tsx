@@ -19,11 +19,15 @@ const mockMovie = {
   characters: [{ name: 'James T. Kirk' }, { name: 'Spock' }],
 };
 
-
 function renderDetailsPage(movieId = 'MOMA0000001') {
   function ParentWithOutlet() {
     return (
-      <Outlet context={{ handleCloseDetail: mockHandleCloseDetail, currentPage: mockCurrentPage }} />
+      <Outlet
+        context={{
+          handleCloseDetail: mockHandleCloseDetail,
+          currentPage: mockCurrentPage,
+        }}
+      />
     );
   }
 
@@ -45,7 +49,10 @@ describe('DetailsPage', () => {
 
   describe('Loading state', () => {
     it('shows loading indicator while fetching', () => {
-      vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {}))); // never resolves
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(() => new Promise(() => {}))
+      ); // never resolves
       renderDetailsPage();
       expect(screen.getByText('Loading movie details')).toBeInTheDocument();
     });
@@ -53,12 +60,15 @@ describe('DetailsPage', () => {
 
   describe('Success state', () => {
     beforeEach(() => {
-      vi.stubGlobal('fetch', vi.fn(() =>
-        Promise.resolve({
-          ok: true,
-          json: () => Promise.resolve({ movie: mockMovie }),
-        })
-      ));
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(() =>
+          Promise.resolve({
+            ok: true,
+            json: () => Promise.resolve({ movie: mockMovie }),
+          })
+        )
+      );
     });
 
     it('renders movie title after fetch', async () => {
@@ -90,7 +100,9 @@ describe('DetailsPage', () => {
     it('renders multiple performers joined by comma', async () => {
       renderDetailsPage();
       await waitFor(() =>
-        expect(screen.getByText('William Shatner, Leonard Nimoy')).toBeInTheDocument()
+        expect(
+          screen.getByText('William Shatner, Leonard Nimoy')
+        ).toBeInTheDocument()
       );
     });
 
@@ -102,14 +114,18 @@ describe('DetailsPage', () => {
     });
 
     it('renders "Unknown" for empty arrays', async () => {
-      vi.stubGlobal('fetch', vi.fn(() =>
-        Promise.resolve({
-          ok: true,
-          json: () => Promise.resolve({
-            movie: { ...mockMovie, storyAuthors: [], producers: [] },
-          }),
-        })
-      ));
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(() =>
+          Promise.resolve({
+            ok: true,
+            json: () =>
+              Promise.resolve({
+                movie: { ...mockMovie, storyAuthors: [], producers: [] },
+              }),
+          })
+        )
+      );
       renderDetailsPage();
       await waitFor(() => {
         const unknowns = screen.getAllByText('Unknown');
@@ -129,17 +145,19 @@ describe('DetailsPage', () => {
 
   describe('Error state', () => {
     it('displays error message when fetch fails', async () => {
-      vi.stubGlobal('fetch', vi.fn(() =>
-        Promise.resolve({ ok: false })
-      ));
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(() => Promise.resolve({ ok: false }))
+      );
       renderDetailsPage();
       await screen.findByText('Failed to fetch movie data.');
     });
 
     it('displays error message when fetch throws', async () => {
-      vi.stubGlobal('fetch', vi.fn(() =>
-        Promise.reject(new Error('Network error'))
-      ));
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(() => Promise.reject(new Error('Network error')))
+      );
       renderDetailsPage();
       await screen.findByText('Network error');
     });
@@ -147,12 +165,15 @@ describe('DetailsPage', () => {
 
   describe('Close button', () => {
     beforeEach(() => {
-      vi.stubGlobal('fetch', vi.fn(() =>
-        Promise.resolve({
-          ok: true,
-          json: () => Promise.resolve({ movie: mockMovie }),
-        })
-      ));
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(() =>
+          Promise.resolve({
+            ok: true,
+            json: () => Promise.resolve({ movie: mockMovie }),
+          })
+        )
+      );
     });
 
     it('renders close button', async () => {
@@ -175,7 +196,12 @@ describe('DetailsPage', () => {
     it('renders nothing when details param is missing', () => {
       function ParentWithOutlet() {
         return (
-          <Outlet context={{ handleCloseDetail: mockHandleCloseDetail, currentPage: mockCurrentPage }} />
+          <Outlet
+            context={{
+              handleCloseDetail: mockHandleCloseDetail,
+              currentPage: mockCurrentPage,
+            }}
+          />
         );
       }
       render(

@@ -27,7 +27,7 @@ describe('Main Page', () => {
         <MemoryRouter initialEntries={['/?page=1']}>
           <MainPage testError={testError} setTestError={setTestError} />
         </MemoryRouter>
-      )
+      );
       await waitFor(() => expect(mockSearchMovies).toHaveBeenCalledTimes(1));
       const input = screen.getByRole('textbox');
       await user.clear(input);
@@ -42,8 +42,8 @@ describe('Main Page', () => {
       render(
         <MemoryRouter initialEntries={['/?page=1']}>
           <MainPage testError={testError} setTestError={setTestError} />
-          </MemoryRouter>
-      )
+        </MemoryRouter>
+      );
 
       await waitFor(() => expect(mockSearchMovies).toHaveBeenCalledTimes(1));
       const input = screen.getByRole('textbox');
@@ -60,8 +60,8 @@ describe('Main Page', () => {
       render(
         <MemoryRouter initialEntries={['/?page=1']}>
           <MainPage testError={testError} setTestError={setTestError} />
-          </MemoryRouter>
-      )
+        </MemoryRouter>
+      );
 
       await waitFor(() => expect(mockSearchMovies).toHaveBeenCalledTimes(1));
       const input = screen.getByRole('textbox');
@@ -79,7 +79,7 @@ describe('Main Page', () => {
         <MemoryRouter initialEntries={['/?page=1']}>
           <MainPage testError={testError} setTestError={setTestError} />
         </MemoryRouter>
-      )
+      );
 
       await waitFor(() => expect(mockSearchMovies).toHaveBeenCalledTimes(1));
       const input = screen.getByRole('textbox');
@@ -101,12 +101,11 @@ describe('Main Page', () => {
         <MemoryRouter initialEntries={['/?page=1']}>
           <MainPage testError={testError} setTestError={setTestError} />
         </MemoryRouter>
-      )
+      );
       await waitFor(() =>
         expect(screen.getByRole('textbox')).toHaveValue('Star trek')
       );
     });
-
 
     it('calls searchMovies with the saved localStorage term on mount', async () => {
       localStorage.setItem('searchTerm', 'The Wrath of Khan');
@@ -116,7 +115,7 @@ describe('Main Page', () => {
         <MemoryRouter initialEntries={['/?page=1']}>
           <MainPage testError={testError} setTestError={setTestError} />
         </MemoryRouter>
-      )
+      );
       await waitFor(() =>
         expect(mockSearchMovies).toHaveBeenCalledWith('The Wrath of Khan')
       );
@@ -129,7 +128,7 @@ describe('Main Page', () => {
         <MemoryRouter initialEntries={['/?page=1']}>
           <MainPage testError={testError} setTestError={setTestError} />
         </MemoryRouter>
-      )
+      );
       await waitFor(() => expect(screen.getByRole('textbox')).toHaveValue(''));
     });
 
@@ -142,7 +141,7 @@ describe('Main Page', () => {
         <MemoryRouter initialEntries={['/?page=1']}>
           <MainPage testError={testError} setTestError={setTestError} />
         </MemoryRouter>
-      )
+      );
 
       await waitFor(() => expect(mockSearchMovies).toHaveBeenCalledTimes(1));
       const input = screen.getByRole('textbox');
@@ -162,7 +161,7 @@ describe('Main Page', () => {
         <MemoryRouter initialEntries={['/?page=1']}>
           <MainPage testError={testError} setTestError={setTestError} />
         </MemoryRouter>
-      )
+      );
       await waitFor(() =>
         expect(screen.getAllByRole('heading')).toHaveLength(mockMovies.length)
       );
@@ -176,7 +175,7 @@ describe('Main Page', () => {
         <MemoryRouter initialEntries={['/?page=1']}>
           <MainPage testError={testError} setTestError={setTestError} />
         </MemoryRouter>
-      )
+      );
       await screen.findByText('No results found.');
     });
 
@@ -188,7 +187,7 @@ describe('Main Page', () => {
         <MemoryRouter initialEntries={['/?page=1']}>
           <MainPage testError={testError} setTestError={setTestError} />
         </MemoryRouter>
-      )
+      );
       expect(screen.getByText('Loading data')).toBeInTheDocument();
     });
   });
@@ -202,7 +201,7 @@ describe('Main Page', () => {
         <MemoryRouter initialEntries={['/?page=1']}>
           <MainPage testError={testError} setTestError={setTestError} />
         </MemoryRouter>
-      )
+      );
       // await screen.findByText('Failed to fetch data. Please, try again.');
       await screen.findByText('Network error');
     });
@@ -215,7 +214,7 @@ describe('Main Page', () => {
         <MemoryRouter initialEntries={['/?page=1']}>
           <MainPage testError={testError} setTestError={setTestError} />
         </MemoryRouter>
-      )
+      );
       await screen.findByText('404');
     });
 
@@ -227,7 +226,7 @@ describe('Main Page', () => {
         <MemoryRouter initialEntries={['/?page=1']}>
           <MainPage testError={testError} setTestError={setTestError} />
         </MemoryRouter>
-      )
+      );
       await screen.findByText('500');
     });
 
@@ -399,9 +398,7 @@ describe('Main Page', () => {
       mockSearchMovies.mockResolvedValue({ movies: mockMovies });
       await user.click(screen.getByRole('button', { name: /search/i }));
       await screen.findByText('Title: Star Trek: Section 31');
-      expect(
-        screen.queryByText('Network error')
-      ).not.toBeInTheDocument();
+      expect(screen.queryByText('Network error')).not.toBeInTheDocument();
     });
   });
 
@@ -462,9 +459,7 @@ describe('Main Page', () => {
       mockSearchMovies.mockResolvedValue({ movies: [] });
       await user.click(screen.getByRole('button', { name: /search/i }));
       await waitFor(() =>
-        expect(
-          screen.queryByText('Network error')
-        ).not.toBeInTheDocument()
+        expect(screen.queryByText('Network error')).not.toBeInTheDocument()
       );
     });
   });

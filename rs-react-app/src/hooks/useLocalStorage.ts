@@ -11,7 +11,7 @@ function useLocalStorage<T>(
       try {
         return JSON.parse(item) as T;
       } catch {
-        return item as unknown as T; 
+        return item as unknown as T;
       }
     } catch {
       return initialValue;

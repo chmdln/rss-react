@@ -18,12 +18,17 @@ describe('NotFoundPage', () => {
 
   it('renders Back to Main button', () => {
     renderNotFoundPage();
-    expect(screen.getByRole('button', { name: /back to main/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: /back to main/i })
+    ).toBeInTheDocument();
   });
 
   it('Back to Main link points to "/"', () => {
     renderNotFoundPage();
-    expect(screen.getByRole('link', { name: /back to main/i })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: /back to main/i })).toHaveAttribute(
+      'href',
+      '/'
+    );
   });
 
   it('renders on an unknown route', () => {

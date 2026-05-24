@@ -41,7 +41,9 @@ describe('AboutPage', () => {
 
   it('renders Back to Main navigation button', () => {
     renderAboutPage();
-    expect(screen.getByRole('button', { name: /back to main/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: /back to main/i })
+    ).toBeInTheDocument();
   });
 
   it('Back to Main button is wrapped in a link to "/"', () => {

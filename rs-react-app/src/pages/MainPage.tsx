@@ -76,7 +76,7 @@ export default function MainPage({ testError, setTestError }: Props) {
     const trimmed = searchTerm.trim();
     setSearchTerm(trimmed);
     setTestError(false);
-    setSearchParams({ page: '1' }); 
+    setSearchParams({ page: '1' });
     await fetchData(trimmed);
   }
 
@@ -91,7 +91,7 @@ export default function MainPage({ testError, setTestError }: Props) {
 
   function handleNextButton() {
     if (currentPage >= totalPages) return;
-    const nextPage = currentPage + 1; 
+    const nextPage = currentPage + 1;
     setSearchParams({ page: String(nextPage) });
   }
 
@@ -138,14 +138,15 @@ export default function MainPage({ testError, setTestError }: Props) {
               )}
             </>
           )}
-          {currentPage <= totalPages  &&  <Pagination
+          {currentPage <= totalPages && (
+            <Pagination
               totalPages={totalPages}
               currentPage={currentPage}
               handlePrevButton={handlePrevButton}
               handleNextButton={handleNextButton}
             />
-          }
-          
+          )}
+
           <ErrorButton onClickError={() => setTestError(true)} />
         </div>
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams, useOutletContext } from 'react-router-dom';
-import { useTheme } from '../context/themeContext'; 
+import { useTheme } from '../context/themeContext';
 import './DetailsPage.css';
 
 type Person = {
@@ -60,9 +60,7 @@ export default function DetailsPage() {
   }, [movieId]);
 
   if (loading) {
-    return (
-      <p className="details-loader">Loading movie details</p>
-    )
+    return <p className="details-loader">Loading movie details</p>;
   }
 
   if (error) return <p>{error}</p>;

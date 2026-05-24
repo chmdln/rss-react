@@ -57,5 +57,6 @@ const selectedItemsSlice = createSlice({
   },
 });
 
-export const { toggleItem, clearAll, incrementPending, decrementPending } = selectedItemsSlice.actions;
+export const { toggleItem, clearAll, incrementPending, decrementPending } =
+  selectedItemsSlice.actions;
 export default selectedItemsSlice.reducer;
