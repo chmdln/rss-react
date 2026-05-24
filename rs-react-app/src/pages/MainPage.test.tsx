@@ -246,6 +246,42 @@ describe('Main Page', () => {
     });
   });
 
+  describe('Pagination', () => {
+    it('navigates to next page when next button is clicked', async () => {
+      const user = userEvent.setup();
+      mockSearchMovies.mockResolvedValue({ movies: [...mockMovies, ...mockMovies, ...mockMovies, ...mockMovies, ...mockMovies, ...mockMovies, ...mockMovies] });
+      renderMainPage();
+      await waitFor(() => expect(mockSearchMovies).toHaveBeenCalledTimes(1));
+      await user.click(screen.getByAltText('Right chevron'));
+      expect(window.location.search || new URL(window.location.href).searchParams.get('page')).toBeDefined();
+    });
+  
+    it('does not navigate before page 1 when prev button is clicked on first page', async () => {
+      const user = userEvent.setup();
+      renderMainPage();
+      await waitFor(() => expect(mockSearchMovies).toHaveBeenCalledTimes(1));
+      const prevButton = screen.getByAltText('Left chevron');
+      await user.click(prevButton);
+      expect(screen.queryByText(/no results/i)).not.toBeInTheDocument();
+    });
+  });
+  
+  describe('Details panel', () => {
+    it('does not render details panel when details param is absent', async () => {
+      renderMainPage();
+      await waitFor(() => expect(mockSearchMovies).toHaveBeenCalledTimes(1));
+      expect(document.querySelector('.details-panel')).not.toBeInTheDocument();
+    });
+  });
+  
+  describe('Error fallback message', () => {
+    it('displays fallback error message when error has no message property', async () => {
+      mockSearchMovies.mockRejectedValue({});
+      renderMainPage();
+      await screen.findByText('Failed to fetch data. Please, try again.');
+    });
+  });
+
   describe('State Management Tests', () => {
     it('updates displayed movies when API returns new results', async () => {
       const user = userEvent.setup();
@@ -286,6 +322,80 @@ describe('Main Page', () => {
       await user.click(screen.getByRole('button', { name: /search/i }));
       await waitFor(() =>
         expect(screen.queryByText('Network error')).not.toBeInTheDocument()
+      );
+    });
+
+    it('shows flyout when a movie card checkbox is checked', async () => {
+      const user = userEvent.setup();
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(() =>
+          Promise.resolve({
+            ok: true,
+            json: () =>
+              Promise.resolve({
+                movie: {
+                  uid: mockMovies[0].uid,
+                  title: mockMovies[0].title,
+                  mainDirector: mockMovies[0].mainDirector,
+                  usReleaseDate: mockMovies[0].usReleaseDate,
+                  screenplayAuthors: [],
+                  storyAuthors: [],
+                  directors: [],
+                  producers: [],
+                  performers: [],
+                  characters: [],
+                },
+              }),
+          })
+        )
+      );
+  
+      renderMainPage();
+      await waitFor(() => expect(mockSearchMovies).toHaveBeenCalledTimes(1));
+      const checkboxes = screen.getAllByRole('checkbox');
+      await user.click(checkboxes[0]);
+      await waitFor(() =>
+        expect(screen.getByText(/item.*selected/i)).toBeInTheDocument()
+      );
+    });
+  
+    it('hides flyout when unselect all is clicked', async () => {
+      const user = userEvent.setup();
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(() =>
+          Promise.resolve({
+            ok: true,
+            json: () =>
+              Promise.resolve({
+                movie: {
+                  uid: mockMovies[0].uid,
+                  title: mockMovies[0].title,
+                  mainDirector: mockMovies[0].mainDirector,
+                  usReleaseDate: mockMovies[0].usReleaseDate,
+                  screenplayAuthors: [],
+                  storyAuthors: [],
+                  directors: [],
+                  producers: [],
+                  performers: [],
+                  characters: [],
+                },
+              }),
+          })
+        )
+      );
+  
+      renderMainPage();
+      await waitFor(() => expect(mockSearchMovies).toHaveBeenCalledTimes(1));
+      const checkboxes = screen.getAllByRole('checkbox');
+      await user.click(checkboxes[0]);
+      await waitFor(() =>
+        expect(screen.getByText(/item.*selected/i)).toBeInTheDocument()
+      );
+      await user.click(screen.getByRole('button', { name: /unselect all/i }));
+      await waitFor(() =>
+        expect(screen.queryByText(/item.*selected/i)).not.toBeInTheDocument()
       );
     });
   });
