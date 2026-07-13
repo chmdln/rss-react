@@ -1,0 +1,6 @@
+#search {
+    display: flex; 
+    width: 40%; 
+    gap: 10px; 
+    margin-top: 20px; 
+}

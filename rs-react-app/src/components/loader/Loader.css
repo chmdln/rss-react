@@ -1,0 +1,26 @@
+.loader-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.loader {
+    font-size: 40px; 
+    font-weight: bold;
+    color: rgb(101, 99, 99);
+}
+
+.loader::after {
+  content: '...';
+  display: inline-block;
+  width: 1ch;
+  animation: blink 1s steps(3) infinite;
+}
+
+@keyframes blink {
+  0% { opacity: 0; }
+  33% { opacity: 1; }
+  66% { opacity: 1; }
+  100% { opacity: 0; }
+}
